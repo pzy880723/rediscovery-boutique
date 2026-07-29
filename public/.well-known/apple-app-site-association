@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "2C5DN96JH3.top.boomeroff.boomerOffApp",
+        "paths": ["/app/*"]
+      }
+    ]
+  }
+}
