@@ -29,6 +29,14 @@ const Footer = () => {
           </div>
         </div>
 
+        <nav className="mb-6 flex flex-wrap gap-x-5 gap-y-3 text-sm" aria-label="逛店指南">
+          <a href="/zh/categories/">中文逛店指南</a>
+          <a href="/en/" lang="en">English</a>
+          <a href="/ja/" lang="ja">日本語</a>
+          <a href="/ko/" lang="ko">한국어</a>
+          <a href="/ru/" lang="ru">Русский</a>
+          <a href="/zh-hant/" lang="zh-Hant">繁體中文</a>
+        </nav>
         <div className="border-t border-background/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
           <div className="flex gap-4">
             <span className="hover:text-background transition-colors cursor-pointer">隐私政策</span>

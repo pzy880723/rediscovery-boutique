@@ -10,6 +10,22 @@ type Store = {
   feature_tag: string | null;
 };
 
+const storePages = [
+  { match: /中信泰富/, slug: "citic-square" },
+  { match: /新天地|东台里/, slug: "xintiandi-dongtaili" },
+  { match: /美罗城/, slug: "metro-city" },
+  { match: /朔门/, slug: "shuomen-wenzhou" },
+];
+
+function StoreGuide({store}: {store: Store}) {
+  const page = storePages.find(({match}) => match.test(store.name + " " + store.address));
+  return page ? (
+    <a className="inline-block mt-4 text-primary text-sm font-semibold" href={`/zh/${page.slug}/`}>
+      到店路线和逛店指南 →
+    </a>
+  ) : null;
+}
+
 const StoresSection = () => {
   const [stores, setStores] = useState<Store[]>([]);
 
@@ -65,6 +81,7 @@ const StoresSection = () => {
                   <span>{store.feature_tag}</span>
                 </div>
               )}
+              <StoreGuide store={store} />
             </motion.div>
           ))}
         </div>

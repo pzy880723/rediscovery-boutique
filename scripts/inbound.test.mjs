@@ -9,6 +9,8 @@ const stores=JSON.parse(read('seo/stores.en.json'));
 const {origin,faq}=JSON.parse(read('seo/content.en.json'));
 const guides=JSON.parse(read('seo/guides.en.json'));
 const pages=['en/index.html',...stores.map(s=>'en/'+s.id+'/index.html'),...guides.map(g=>'en/guides/'+g.id+'/index.html')];
+const regions=JSON.parse(read('seo/regions.json'));
+pages.push(...Object.keys(regions).map(code=>code.toLowerCase()+'/index.html'),...stores.map(s=>'zh/'+s.id+'/index.html'));
 const topics=JSON.parse(read('seo/shopping.json'));
 for (const lang of ['en','zh']) {
  pages.push(lang+'/categories/index.html',...topics.filter(t=>t[lang].title).map(t=>lang+'/guides/'+t.id+'/index.html'));
@@ -16,7 +18,7 @@ for (const lang of ['en','zh']) {
 test('all visitor pages are static, accessible and uniquely canonical',()=>{
  for(const file of pages){
   const d=new JSDOM(read('dist/'+file)).window.document;
-  assert.equal(d.documentElement.lang,file.startsWith('zh/')?'zh-CN':'en');
+  assert.equal(d.documentElement.lang,file.startsWith('zh/')?'zh-CN':file.split('/')[0]==='zh-hant'?'zh-Hant':file.split('/')[0]);
   assert.equal(d.querySelectorAll('h1').length,1);
   assert.ok(d.querySelector('meta[name=description]').content);
   assert.equal(d.querySelector('link[rel=canonical]').href,origin+'/'+file.replace('index.html',''));
@@ -61,7 +63,7 @@ test('sitemap and language alternates match generated pages',()=>{
  assert.deepEqual(locs.sort(),[origin+'/',...pages.map(p=>origin+'/'+p.replace('index.html',''))].sort());
  const zh=new JSDOM(read('dist/index.html')).window.document;
  const en=new JSDOM(read('dist/en/index.html')).window.document;
- for(const locale of ['en','zh-CN','x-default']) assert.equal(zh.querySelector('link[hreflang="'+locale+'"]').href,en.querySelector('link[hreflang="'+locale+'"]').href);
+ for(const locale of ['en','zh-CN',...Object.keys(regions),'x-default']) assert.equal(zh.querySelector('link[hreflang="'+locale+'"]').href,en.querySelector('link[hreflang="'+locale+'"]').href);
  assert.ok(read('dist/robots.txt').includes('Sitemap: '+origin+'/sitemap.xml'));
 });
 
@@ -92,10 +94,10 @@ test('all directory anchors, store links and bilingual alternatives resolve to t
    assert.ok(target,link+' -> '+url.pathname);
    if(url.hash)assert.ok(target.getElementById(url.hash.slice(1)),link+' -> '+url.hash);
   }
-  if(link==='/en/'||!doc.querySelector('link[hreflang]'))continue;
-  for(const locale of ['en','zh-CN','x-default']){
+  if(!doc.querySelector('link[hreflang]'))continue;
+  for(const {hreflang:locale} of doc.querySelectorAll('link[hreflang]')){
    const dest=doc.querySelector('link[hreflang="'+locale+'"]').href;
-   const target=docs.get(new URL(dest).pathname);
+   const target=dest===origin+'/'?new JSDOM(read('dist/index.html')).window.document:docs.get(new URL(dest).pathname);
    assert.ok(target);
    assert.equal(target.querySelector('link[hreflang="'+doc.documentElement.lang+'"]').href,origin+link);
   }
@@ -104,7 +106,7 @@ test('all directory anchors, store links and bilingual alternatives resolve to t
 test('14 topics, two browse directories, 8 paired guides, relevant Shanghai stores only',()=>{
  assert.equal(topics.length,14);
  assert.equal(topics.filter(t=>t.en.title).length,8);
- assert.equal(pages.length,25);
+ assert.equal(pages.length,33);
  for(const lang of ['en','zh']){
   const hub=new JSDOM(read('dist/'+lang+'/categories/index.html')).window.document;
   assert.equal(hub.querySelectorAll('article.entry').length,topics.length);
@@ -152,4 +154,54 @@ test('bilingual in-page search understands broad terms, fine categories, spellin
  assert.equal(win.document.querySelectorAll('.entry:not([hidden])').length,0);
  win.document.querySelector('#category-filter button').click();
  assert.equal(win.document.querySelectorAll('.entry:not([hidden])').length,topics.length);
+});
+test('the plain-text submission list, localised shop records, homepage and regional directions agree',()=>{
+ const list=read('dist/sitemap.txt').trim().split('\n');
+ assert.deepEqual(list.sort(),[origin+'/',...pages.map(p=>origin+'/'+p.replace('index.html',''))].sort());
+ const home=new JSDOM(read('dist/index.html')).window.document;
+ for(const s of stores){
+  const file='zh/'+s.id+'/';
+  assert.ok(home.querySelector('a[href="/'+file+'"]'));
+  const d=new JSDOM(read('dist/'+file+'index.html')).window.document;
+  const item=JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent)['@graph'][0];
+  assert.equal(item['@id'],origin+'/en/'+s.id+'/#store');
+  assert.equal(item.url,origin+'/'+file);
+  assert.equal(item.name,s.name_zh);
+  assert.ok(d.body.textContent.includes(s.address_zh));
+  assert.ok(!item.telephone&&!item.openingHoursSpecification&&!item.geo);
+ }
+ for(const code of Object.keys(regions)){
+  const dir=code.toLowerCase()+'/';
+  const d=new JSDOM(read('dist/'+dir+'index.html')).window.document;
+  assert.equal(d.querySelectorAll('.ask').length,4);
+  for(const t of topics.slice(0,4))assert.ok(d.body.textContent.includes(t.zh.ask));
+  for(const s of stores)assert.ok(d.getElementById(s.id).textContent.includes(s.address_zh));
+  assert.ok(home.querySelector('a[href="/'+dir+'"]'));
+  assert.match(d.body.textContent,/CCD/);
+ }
+});
+test('IndexNow blocks stale deployments and wrong proof, is read-only by default and posts one verified batch',async()=>{
+ const {notify}=await import('./notify-search.mjs');
+ let posts=0;
+ async function request(url,options){
+   if(options.method==='POST'){
+     posts++;assert.equal(url,'https://api.indexnow.org/indexnow');
+     const payload=JSON.parse(options.body);
+     assert.equal(payload.host,'boomeroff.com');
+     assert.equal(payload.keyLocation,origin+'/'+payload.key+'.txt');
+     assert.deepEqual(payload.urlList,read('dist/sitemap.txt').trim().split('\n'));
+     return new Response('',{status:202});
+   }
+   const pathname=new URL(url).pathname;
+   const file='dist'+pathname+(pathname.endsWith('/')?'index.html':'');
+   return new Response(read(file),{headers:{'content-type':pathname.endsWith('/')?'text/html':pathname.endsWith('.xml')?'application/xml':'text/plain'}});
+ }
+ for(const [bad,reason] of [['/sitemap.xml',/sitemap/],['/ja/',/SPA fallback/],['.txt',/Proof/]]){
+  await assert.rejects(notify({submit:true,request:(url,opts)=>url.endsWith(bad)?
+    new Response('wrong',{headers:{'content-type':bad.endsWith('/')?'text/html':bad.endsWith('.xml')?'application/xml':'text/plain'}}):request(url,opts)}),reason);
+ }
+ assert.equal((await notify({request})).submitted,0);
+ assert.equal(posts,0);
+ assert.equal((await notify({submit:true,request})).status,202);
+ assert.equal(posts,1);
 });
