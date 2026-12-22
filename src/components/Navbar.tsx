@@ -5,7 +5,7 @@ import logo from "@/assets/logo.png";
 const navItems = [
   { label: "关于我们", href: "#about" },
   { label: "品牌理念", href: "#philosophy" },
-  { label: "时间的宝藏", href: "#categories" },
+  { label: "品类指南", href: "/zh/categories/" },
   { label: "门店信息", href: "#stores" },
   { label: "招商加盟", href: "#partnership" },
 ];

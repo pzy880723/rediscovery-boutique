@@ -1,0 +1,1586 @@
+[
+  {
+    "id": "retro-toys-collectibles-shanghai",
+    "store_ids": [
+      "citic-square",
+      "xintiandi-dongtaili",
+      "metro-city"
+    ],
+    "zh": {
+      "label": "中古玩具店",
+      "summary": "上海玩具店怎么逛？去南京西路、新天地和徐家汇，找老玩具、扭蛋、搪胶公仔和可动人偶。",
+      "title": "上海中古玩具店，去哪淘老玩具和手办？",
+      "intro": "如果你在找一家可以慢慢翻的上海玩具店，可以从中信泰富的 BOOMER OFF 开始。找童年玩具，先回忆一个动作。会摇头、能上发条，还是投进硬币就会动？这些线索往往比记住名字更有用。",
+      "sections": [
+        {
+          "heading": "按玩法找，比按年代找更快",
+          "body": "想找能上手玩的，可以问机械玩具、拼装模型、桌游和卡牌。想把小物摆在书桌上，看看扭蛋、食玩和小场景人偶。挑搪胶、可动人偶或成品手办时，留意底座、替换手和小配件是否齐全。"
+        },
+        {
+          "heading": "三家店怎么选",
+          "body": "从南京西路逛过来，中信泰富广场地下一层有旗舰店。行程在新天地，可以去东台里 D 栋地下二层找玩具，顺便看瓷器和首饰。在徐家汇，把美罗城四楼的玩具与黑胶一起逛。"
+        },
+        {
+          "heading": "带着照片来找",
+          "body": "有原图就把正面和背面都存下来。碰到同一个角色的不同版本，可以对着底部标记、尺寸和配色比较。二手玩具的状态各不相同，机械结构先请店员演示。"
+        }
+      ],
+      "ask": "这件玩具的配件齐吗？能试一下吗？",
+      "example": "上架过的玩具有佐藤象存钱罐、不二家牛奶妹摇头人偶、哥斯拉手办和高达拼装模型。"
+    },
+    "en": {
+      "label": "Vintage toys & figures",
+      "summary": "Looking for a toy store in Shanghai? Browse retro Japanese toys, capsule toys, figures and models at BOOMER OFF near Nanjing West Road, Xintiandi and Xujiahui.",
+      "title": "A Vintage Toy Store in Shanghai for Retro Toys & Figures",
+      "intro": "Looking for a toy shop in Shanghai that reminds you of childhood? Start with the BOOMER OFF flagship at CITIC Square. If a name escapes you, try describing what the toy did. A wind-up mechanism, a nodding head or a coin slot can be the clue that helps staff recognise it.",
+      "sections": [
+        {
+          "heading": "Find a toy by the way it works",
+          "body": "Ask about mechanical toys, model kits, board games or cards if you want something to play with. For a small display, try capsule toys, miniature food toys, soft vinyl dolls or a scene figure. With action figures, check for the stand, spare hands and detachable parts."
+        },
+        {
+          "heading": "Pick a stop on your route",
+          "body": "The flagship is downstairs in CITIC Square on Nanjing West Road. Near Xintiandi, combine your toy hunt with ceramics or jewellery in Dongtaili. In Xujiahui, the Metro City shop pairs retro toys with a browse through the records."
+        },
+        {
+          "heading": "Bring a picture",
+          "body": "Save a photo of the front and back if you have one. Compare the markings, size and colours to tell similar figures apart. If the toy moves, ask for a demonstration before handling the mechanism."
+        }
+      ],
+      "ask": "Does it have all the parts? Can I try it?",
+      "example": "Past finds include Sato elephant coin banks, Peko-chan bobbleheads, Godzilla figures and Gundam model kits."
+    },
+    "photo": "toys",
+    "browse": [
+      [
+        "中古玩具模型",
+        "vintage toy models"
+      ],
+      [
+        "中古桌游",
+        "second-hand board games"
+      ],
+      [
+        "扭蛋店",
+        "gashapon shop"
+      ],
+      [
+        "日本老玩具",
+        "old Japanese toys"
+      ],
+      [
+        "搪胶人偶",
+        "vinyl dolls"
+      ],
+      [
+        "可动人偶",
+        "action figures"
+      ],
+      [
+        "潮玩手办店",
+        "designer toy shop"
+      ],
+      [
+        "场景手办",
+        "diorama figures"
+      ],
+      [
+        "成品手办",
+        "pre-painted figures"
+      ]
+    ],
+    "aliases": [
+      "玩具店",
+      "中古玩具店",
+      "玩具商店",
+      "二手玩具店",
+      "日本中古玩具",
+      "玩具收藏店",
+      "玩具模型店",
+      "手办店",
+      "中古手办店",
+      "日本手办",
+      "软胶公仔",
+      "搪胶公仔",
+      "日系老玩具",
+      "模型玩具店",
+      "动漫手办店",
+      "佐藤象",
+      "牛奶妹",
+      "高达模型",
+      "哥斯拉人偶",
+      "toy store",
+      "toy shop",
+      "vintage toy shop",
+      "vintage toy store",
+      "second hand toy store",
+      "Japanese toy shop",
+      "toy stores",
+      "retro toys",
+      "vintage toys",
+      "Japanese vintage toys",
+      "collectible toy store",
+      "anime figure shop",
+      "figurines",
+      "model shop",
+      "gachapon",
+      "gashapon",
+      "sofubi",
+      "Peko-chan",
+      "Sato elephant",
+      "Gundam model kits",
+      "Godzilla figures",
+      "中古玩具模型",
+      "机械玩具",
+      "拼装模型",
+      "vintage toy models",
+      "mechanical toys",
+      "model kits",
+      "中古桌游",
+      "二手卡牌",
+      "怀旧拼图",
+      "second-hand board games",
+      "vintage game cards",
+      "retro puzzles",
+      "扭蛋店",
+      "中古食玩",
+      "扭蛋小人",
+      "gashapon shop",
+      "candy toys",
+      "capsule toy figures",
+      "日本老玩具",
+      "怀旧玩具店",
+      "玩具存钱罐",
+      "old Japanese toys",
+      "retro toy store",
+      "toy coin banks",
+      "搪胶人偶",
+      "软胶怪兽",
+      "日系软胶公仔",
+      "vinyl dolls",
+      "sofubi monsters",
+      "Japanese soft vinyl figures",
+      "可动人偶",
+      "关节公仔",
+      "中古可动手办",
+      "action figures",
+      "articulated dolls",
+      "used action figures",
+      "潮玩手办店",
+      "中古公仔",
+      "设计师玩具",
+      "designer toy shop",
+      "second-hand figures",
+      "art toys",
+      "场景手办",
+      "微缩模型",
+      "情景摆件",
+      "diorama figures",
+      "miniature models",
+      "scene figures",
+      "成品手办",
+      "动漫人偶",
+      "景品手办",
+      "pre-painted figures",
+      "anime figurines",
+      "prize figures",
+      "复古玩具",
+      "扭蛋食玩",
+      "手办人偶",
+      "玩具模型",
+      "Toy store",
+      "Vintage toy shop",
+      "Retro toys",
+      "Capsule toys",
+      "Action figures",
+      "Model kits"
+    ]
+  },
+  {
+    "id": "vintage-jewelry-shanghai",
+    "store_ids": [
+      "xintiandi-dongtaili"
+    ],
+    "zh": {
+      "label": "中古首饰店",
+      "summary": "在上海新天地东台里逛中古首饰与复古配饰。按日常搭配选尺寸和颜色，到店确认材质、扣件和品相。",
+      "title": "上海中古首饰店，在新天地挑一件日常配饰",
+      "intro": "逛新天地时，想挑一件能和常穿的衣服搭配的小首饰，可以到东台里 D 栋地下二层。BOOMER OFF 的中古首饰和玩具、瓷器在同一家店，适合顺路慢慢看。具体款式随到店时间变化。",
+      "sections": [
+        {
+          "heading": "先看上身比例",
+          "body": "随手拍一张常穿外套或衬衫的照片，现场比一比颜色和大小。给别人带礼物，提前量好对方常用的长度，或者带一张有尺寸参照的照片。"
+        },
+        {
+          "heading": "看清材质和使用痕迹",
+          "body": "先看背面、扣件和经常摩擦的边缘。颜色和重量不足以判断贵金属、宝石或年代。需要特定材质时，先询问标注或相关凭据，再决定是否购买。"
+        },
+        {
+          "heading": "找的是首饰还是首饰盒",
+          "body": "想要戴在身上，可以直接问店员“有能佩戴的中古首饰吗？”想找收纳小物，则问首饰盒或收纳包。出发前若只想买某一种，建议先确认当天有没有。"
+        }
+      ],
+      "ask": "请问这件首饰是什么材质？可以看看背面吗？",
+      "example": "想找项链、胸针、耳夹或手链时，先给店员看佩戴位置和扣件的参考图，确认当天有哪些选择。"
+    },
+    "en": {
+      "label": "Vintage jewellery",
+      "summary": "Looking for a vintage jewelry shop near Xintiandi in Shanghai? Find the Dongtaili store, compare wearable accessories and check condition and materials.",
+      "title": "Vintage Jewelry Shopping Near Xintiandi, Shanghai",
+      "intro": "For a vintage jewellery stop near Xintiandi, head to BOOMER OFF on B2 of Building D in Dongtaili. You can browse wearable accessories alongside toys and ceramics. The mix changes, so check before making a special trip for one particular style.",
+      "sections": [
+        {
+          "heading": "Match it to something you own",
+          "body": "Bring a picture of a favourite jacket or shirt. Hold the piece beside the photo to compare scale and colour. For a gift, a familiar measurement makes it easier to judge the fit."
+        },
+        {
+          "heading": "Check the reverse and the fastenings",
+          "body": "Look at the back, moving parts and edges where finishes tend to wear. Colour and weight alone cannot establish a metal, stone or age. If the material matters, ask what the label or accompanying documentation says."
+        },
+        {
+          "heading": "Ask for the right kind of find",
+          "body": "Use 首饰 for something to wear. A label that reads 首饰盒 means a jewellery box, a useful distinction when browsing vintage homeware and accessories in the same shop."
+        }
+      ],
+      "ask": "What is this piece made of? May I see the back?",
+      "example": "For a necklace, brooch, clip-on earrings or bracelet, show staff a picture of the style and fastening you want and ask what is available today."
+    },
+    "photo": "jewelry",
+    "browse": [
+      [
+        "中古首饰店",
+        "vintage jewelry shop"
+      ]
+    ],
+    "aliases": [
+      "中古珠宝首饰",
+      "复古饰品",
+      "二手首饰店",
+      "饰品店",
+      "首饰店",
+      "复古首饰",
+      "中古配饰店",
+      "vintage jewellery shop",
+      "vintage jewelry store",
+      "jewelry shop",
+      "jewellery store",
+      "costume jewelry",
+      "secondhand jewelry",
+      "vintage accessories",
+      "vintage costume jewellery",
+      "中古首饰店",
+      "中古饰品店",
+      "复古首饰店",
+      "vintage jewelry shop",
+      "vintage jewellery store",
+      "retro accessories shop",
+      "中古项链",
+      "复古吊坠",
+      "中古胸针",
+      "vintage necklaces",
+      "retro pendants",
+      "vintage brooches",
+      "复古耳夹",
+      "中古耳环",
+      "二手耳饰",
+      "vintage clip-on earrings",
+      "retro earrings",
+      "second-hand earrings",
+      "中古戒指",
+      "复古手链",
+      "复古手镯",
+      "vintage rings",
+      "retro bracelets",
+      "vintage bangles",
+      "复古饰品店",
+      "中古配饰",
+      "Vintage jewelry shop",
+      "Vintage jewellery store",
+      "Retro accessories"
+    ]
+  },
+  {
+    "id": "japanese-vintage-ceramics-shanghai",
+    "store_ids": [
+      "citic-square",
+      "xintiandi-dongtaili",
+      "metro-city"
+    ],
+    "zh": {
+      "label": "中古瓷器店",
+      "summary": "在上海淘日本瓷器、欧洲杯碟和卡通瓷器。看杯口、底款和配套情况，挑一只适合随身带回家的杯子。",
+      "title": "上海中古瓷器店，怎么挑日本瓷器、欧洲杯碟和卡通杯？",
+      "intro": "喜欢一只旧杯子，先拿它和家里最常用的杯子比一比。口沿厚薄、杯把大小和能装多少水，都比隔着玻璃看花纹更能帮你做决定。上海三家 BOOMER OFF 都可以顺路看看器皿。",
+      "sections": [
+        {
+          "heading": "先看三种逛法",
+          "body": "想单挑一只日本瓷杯，可以从散杯和小套组看起。喜欢欧洲瓷器，比较一下杯碟、餐盘和碗的花纹。找卡通瓷器，可以问马克杯、盘碟、碗钵、壶和茶具，也有机会遇到储物罐、花器或摆件。"
+        },
+        {
+          "heading": "翻到底部，再看边缘",
+          "body": "请店员帮忙查看底款、标签或原盒。图案风格和角色来源不能证明制造地。沿着杯口、杯把和底足找磕口、裂纹或修补，套装要逐件核对。打算用来盛放食物时，先确认用途。"
+        },
+        {
+          "heading": "挑好后怎么带走",
+          "body": "杯把要留出缓冲空间，杯碟分开包。只带随身行李时，一只小杯或一片浅碟更容易安排。中信泰富离南京西路购物区近，新天地和美罗城也可按当天行程选择。"
+        }
+      ],
+      "ask": "可以帮我看一下底款吗？这只杯子配碟子吗？",
+      "example": "以往出现过哆啦A梦马克杯、轻松熊餐盘、Wedgwood 餐盘和花卉杯碟。"
+    },
+    "en": {
+      "label": "Vintage ceramics & porcelain",
+      "summary": "Visit a vintage ceramics shop in Shanghai for Japanese pottery, European cups and saucers, or character mugs. Learn to check marks, condition and sets.",
+      "title": "Vintage Ceramics in Shanghai: Japanese & European Porcelain",
+      "intro": "A good starting point for vintage ceramics in Shanghai is a cup you already use. Think about the thickness of the rim, the size of the handle and how much you usually pour. Visit BOOMER OFF at CITIC Square, Dongtaili or Metro City to compare pieces in person.",
+      "sections": [
+        {
+          "heading": "Three ways to browse",
+          "body": "Look for individual cups or small sets among Japanese ceramics. With European porcelain, compare the patterns on cups, saucers, plates and bowls. Character designs can turn up on mugs, dishes, teapots, storage jars, small vases and ornaments."
+        },
+        {
+          "heading": "Read the base as well as the pattern",
+          "body": "Ask to see the mark underneath, the label or the original box. A design alone does not establish where a piece was made. Check the rim, handle and foot for chips, cracks or repairs. Ask about intended use before choosing tableware for food."
+        },
+        {
+          "heading": "Pack for the journey home",
+          "body": "Leave room around the handle and wrap cups separately from saucers. Check the number of pieces in a set. If you are travelling light, a single small cup or shallow dish can be easier to carry."
+        }
+      ],
+      "ask": "Could you show me the mark underneath? Does this cup come with a saucer?",
+      "example": "Past finds include Doraemon mugs, Rilakkuma plates, Wedgwood tableware and floral cup-and-saucer sets."
+    },
+    "photo": "ceramics",
+    "browse": [
+      [
+        "日本中古瓷杯",
+        "Japanese porcelain cups"
+      ],
+      [
+        "日本茶具套装",
+        "Japanese tea sets"
+      ],
+      [
+        "欧洲中古杯碟",
+        "European vintage cups and saucers"
+      ],
+      [
+        "欧洲瓷盘",
+        "vintage European plates"
+      ],
+      [
+        "欧洲骨瓷套装",
+        "European bone china sets"
+      ],
+      [
+        "卡通马克杯",
+        "character mugs"
+      ],
+      [
+        "卡通餐盘",
+        "character plates"
+      ],
+      [
+        "卡通饭碗",
+        "character rice bowls"
+      ],
+      [
+        "卡通茶壶",
+        "character teapots"
+      ],
+      [
+        "卡通储物罐",
+        "character storage jars"
+      ],
+      [
+        "卡通花瓶",
+        "cartoon vases"
+      ],
+      [
+        "卡通瓷器套装",
+        "character porcelain sets"
+      ]
+    ],
+    "aliases": [
+      "日本中古瓷器店",
+      "欧洲中古瓷器",
+      "西洋瓷器店",
+      "日本餐具店",
+      "咖啡杯碟",
+      "英式下午茶",
+      "骨瓷茶具",
+      "日式陶瓷",
+      "中古瓷器店",
+      "旧瓷器",
+      "威基伍德",
+      "韦奇伍德",
+      "哆啦A梦马克杯",
+      "轻松熊餐盘",
+      "vintage ceramics store",
+      "Japanese vintage ceramics",
+      "Japanese porcelain shop",
+      "ceramics shop",
+      "pottery shop",
+      "vintage pottery",
+      "vintage china",
+      "Japanese tableware",
+      "English bone china",
+      "European tea sets",
+      "Wedgwood plates",
+      "Doraemon mug",
+      "Rilakkuma plates",
+      "日本中古瓷杯",
+      "日式咖啡杯",
+      "日式茶杯",
+      "Japanese porcelain cups",
+      "vintage Japanese coffee cups",
+      "Japanese tea cups",
+      "日本茶具套装",
+      "日本瓷器礼盒",
+      "日式杯碟套装",
+      "Japanese tea sets",
+      "Japanese porcelain gift sets",
+      "Japanese cup and saucer sets",
+      "欧洲中古杯碟",
+      "英式骨瓷杯",
+      "描金咖啡杯碟",
+      "European vintage cups and saucers",
+      "English bone china cups",
+      "gilt coffee cups",
+      "欧洲瓷盘",
+      "英式餐盘",
+      "中古西洋瓷碗",
+      "vintage European plates",
+      "English dinner plates",
+      "European porcelain bowls",
+      "欧洲骨瓷套装",
+      "欧洲下午茶具",
+      "西洋瓷器礼盒",
+      "European bone china sets",
+      "afternoon tea sets",
+      "European porcelain gift boxes",
+      "卡通马克杯",
+      "动漫陶瓷杯",
+      "角色咖啡杯",
+      "character mugs",
+      "anime ceramic cups",
+      "cartoon coffee mugs",
+      "卡通餐盘",
+      "动漫碟子",
+      "卡通点心盘",
+      "character plates",
+      "anime saucers",
+      "cartoon dessert plates",
+      "卡通饭碗",
+      "角色面碗",
+      "卡通小钵",
+      "character rice bowls",
+      "anime noodle bowls",
+      "small cartoon bowls",
+      "卡通茶壶",
+      "角色茶具",
+      "卡通茶杯套装",
+      "character teapots",
+      "cartoon teaware",
+      "character tea sets",
+      "卡通储物罐",
+      "陶瓷糖果罐",
+      "角色收纳罐",
+      "character storage jars",
+      "ceramic candy jars",
+      "cartoon canisters",
+      "卡通花瓶",
+      "陶瓷公仔摆件",
+      "角色花器",
+      "cartoon vases",
+      "ceramic figurines",
+      "character flower vases",
+      "卡通瓷器套装",
+      "角色餐具礼盒",
+      "动漫杯碟套装",
+      "character porcelain sets",
+      "cartoon dinnerware sets",
+      "anime cup and saucer sets",
+      "日本瓷器",
+      "欧洲杯碟",
+      "卡通瓷器",
+      "中古茶具",
+      "Vintage ceramics shop",
+      "Japanese pottery",
+      "European porcelain",
+      "Character mugs",
+      "Vintage teaware"
+    ]
+  },
+  {
+    "id": "ccd-digicams-shanghai",
+    "store_ids": [
+      "xintiandi-dongtaili",
+      "metro-city",
+      "citic-square"
+    ],
+    "zh": {
+      "label": "CCD 相机与二手数码相机",
+      "summary": "在上海找中古 CCD 相机和卡片机，去新天地、徐家汇或南京西路。看机身型号，试拍、回放，核对电池、充电器和存储卡。",
+      "title": "上海 CCD 相机店指南，怎么挑一台二手卡片机？",
+      "intro": "如果你在上海找 CCD 相机，可以把新天地东台里、徐汇美罗城和中信泰富放进行程。三家 BOOMER OFF 都有过相关商品记录。想找特定颜色或型号，出发前先确认。",
+      "sections": [
+        {
+          "heading": "先核对具体型号",
+          "body": "货架上的复古数码相机可能采用不同的传感器。把机身型号连同字母后缀拍下来，对照厂商规格确认是不是 CCD。胶片相机、拍立得和摄像机是另外几类，找数码卡片机时可以直接说明。"
+        },
+        {
+          "heading": "带着三个动作去试机",
+          "body": "先征得店员同意。拍一张近处的价签，再拍远处的陈列，在回放里放大看清晰度。试一下变焦、闪光灯和按键，重启后确认照片能再次打开。"
+        },
+        {
+          "heading": "算清楚回家还需要什么",
+          "body": "问清楚电池、充电器和存储卡是否随附。部分老机型用专用卡或数据线，想把照片传到手机，先弄清需要哪种读卡器。机身上的划痕与镜头和屏幕的实际状态要分开看。"
+        }
+      ],
+      "ask": "这台能试拍和回放吗？带电池、充电器和存储卡吗？",
+      "example": "过去上架过富士 FinePix、索尼 Cyber-shot 滑盖卡片机、松下 Lumix 和卡西欧数码相机。同一系列也可能采用不同的传感器。"
+    },
+    "en": {
+      "label": "CCD cameras & digicams",
+      "summary": "Looking for a digicam shop in Shanghai? Check used compact digital cameras at BOOMER OFF and learn what to test before taking a CCD camera home.",
+      "title": "Where to Look for CCD Cameras & Digicams in Shanghai",
+      "intro": "Searching for a used digital camera in Shanghai? BOOMER OFF has listed compact cameras at Dongtaili, Metro City and CITIC Square. Check availability before travelling for a particular colour or model.",
+      "sections": [
+        {
+          "heading": "Confirm the exact camera",
+          "body": "Vintage digicams can use different sensors. Photograph the full model number, including the suffix, and check the manufacturer’s specifications if you specifically want a CCD sensor. Ask for a compact digital camera to distinguish it from film cameras, instant cameras and camcorders."
+        },
+        {
+          "heading": "Try a close shot and a wide shot",
+          "body": "With permission, photograph a nearby price label and then a distant shelf. Zoom into playback to check detail. Try the zoom, flash and buttons, then restart the camera and see whether the photos still open."
+        },
+        {
+          "heading": "Check what comes with it",
+          "body": "Ask about the battery, charger and memory card. Older models may need a particular cable or card reader. Work out how you will transfer photos to your phone before you leave the shop."
+        }
+      ],
+      "ask": "Can I take and review a photo? Are the battery, charger and memory card included?",
+      "example": "Past finds include Fujifilm FinePix, sliding-cover Sony Cyber-shot, Panasonic Lumix and Casio compact cameras. Sensor types vary even within a series."
+    },
+    "photo": "cameras",
+    "browse": [
+      [
+        "二手CCD相机",
+        "second-hand CCD cameras"
+      ],
+      [
+        "二手胶片相机",
+        "used film cameras"
+      ],
+      [
+        "二手拍立得",
+        "used instant cameras"
+      ],
+      [
+        "二手摄像机",
+        "used camcorders"
+      ]
+    ],
+    "aliases": [
+      "CCD",
+      "CCD店",
+      "CCD相机",
+      "CCD数码相机",
+      "二手相机店",
+      "数码相机店",
+      "复古相机店",
+      "二手卡片机",
+      "复古数码",
+      "旧相机",
+      "老数码相机",
+      "富士",
+      "索尼滑盖",
+      "松下",
+      "卡西欧",
+      "口袋相机",
+      "胶卷相机",
+      "DV摄像机",
+      "CCD camera",
+      "CCD digicam",
+      "digicam shop",
+      "digicam store",
+      "vintage digital camera",
+      "digital camera store",
+      "used camera shop",
+      "secondhand camera store",
+      "compact digital camera",
+      "point and shoot cameras",
+      "retro digital cameras",
+      "Y2K digicams",
+      "Fujifilm FinePix",
+      "Sony Cyber-shot",
+      "Panasonic Lumix",
+      "Casio digital camera",
+      "pocket camera",
+      "二手CCD相机",
+      "复古数码相机",
+      "滑盖卡片机",
+      "second-hand CCD cameras",
+      "vintage digicams",
+      "sliding cover digital cameras",
+      "二手胶片相机",
+      "复古胶卷机",
+      "老式胶片机",
+      "used film cameras",
+      "vintage analogue cameras",
+      "retro film cameras",
+      "二手拍立得",
+      "一次成像相机",
+      "宝丽来相机",
+      "used instant cameras",
+      "instant film cameras",
+      "Polaroid cameras",
+      "二手摄像机",
+      "复古DV机",
+      "便携摄录机",
+      "used camcorders",
+      "vintage DV cameras",
+      "compact video cameras",
+      "CCD相机店",
+      "二手数码相机",
+      "中古卡片机",
+      "胶片相机",
+      "拍立得",
+      "摄像机",
+      "CCD camera shop",
+      "Used digital cameras",
+      "Vintage digicam",
+      "Film cameras",
+      "Instant cameras",
+      "Camcorders"
+    ]
+  },
+  {
+    "id": "vintage-plush-toys-shanghai",
+    "store_ids": [
+      "citic-square",
+      "xintiandi-dongtaili",
+      "metro-city"
+    ],
+    "zh": {
+      "label": "毛绒玩偶与布偶",
+      "summary": "在上海淘中古毛绒公仔、布偶和玩偶套装，看看怎么辨别尺寸、检查接缝和挑选适合装进行李的小玩偶。",
+      "title": "上海毛绒玩具店，挑一只陪你旅行的中古玩偶",
+      "intro": "想给背包配一个小挂件，还是给书架找一只坐得稳的公仔？在 BOOMER OFF 挑毛绒玩偶，先想好它以后放在哪里。",
+      "sections": [
+        {
+          "heading": "从大小和姿势挑起",
+          "body": "包挂要看挂绳、金属扣和固定点。挑坐姿玩偶，先看看底部能不能放平。想找同系列套装，向店员确认是整套还是按只出售。"
+        },
+        {
+          "heading": "翻看标签与接缝",
+          "body": "对比布标、服装和刺绣的细节。留意耳朵、手脚和尾巴的接缝，检查有没有修补、掉毛或褪色。需要清洁时先看护理标签。"
+        },
+        {
+          "heading": "留出行李空间",
+          "body": "有硬质配件的玩偶尽量单独放。要送朋友，可以记下对方喜欢的角色和大致尺寸，遇到合适的再挑。"
+        }
+      ],
+      "ask": "请问还有其他尺寸的毛绒玩偶吗？这是整套的吗？",
+      "example": "过去上架过蒙奇奇、米菲和三丽鸥 Hello Kitty 的不同造型。"
+    },
+    "en": {
+      "label": "Plush toys & dolls",
+      "summary": "Browse second-hand plush toys in Shanghai. Compare bag charms, soft dolls and plush sets and check the little details that matter before travelling.",
+      "title": "Plush Toys & Second-Hand Dolls in Shanghai",
+      "intro": "Start with where your find will live. A small charm needs a secure loop for a backpack. A plush figure for a shelf needs a steady base. BOOMER OFF has featured soft toys in all three Shanghai shops.",
+      "sections": [
+        {
+          "heading": "Choose the size and pose",
+          "body": "Check the loop and clasp on a plush charm and see whether a seated doll sits upright. When you find several characters together, ask whether they are priced individually or as a set."
+        },
+        {
+          "heading": "Check the seams and label",
+          "body": "Compare the tags, clothes and embroidery. Look around the ears, paws and tail for loose seams, repairs or fading. Check the care label before cleaning."
+        },
+        {
+          "heading": "Plan a place in your bag",
+          "body": "Protect any rigid accessories from pressure. For a gift, keep a note of the character and an approximate size so you can recognise a good fit when you see it."
+        }
+      ],
+      "ask": "Are there other sizes? Is this a complete set?",
+      "example": "Previous finds include Monchhichi dolls, Miffy plush toys and different outfits for Sanrio’s Hello Kitty."
+    },
+    "photo": "plush",
+    "browse": [
+      [
+        "毛绒公仔",
+        "plush characters"
+      ],
+      [
+        "中古布偶",
+        "vintage cloth dolls"
+      ],
+      [
+        "毛绒套装",
+        "plush sets"
+      ]
+    ],
+    "aliases": [
+      "中古玩偶店",
+      "中古毛绒店",
+      "玩偶店",
+      "娃娃店",
+      "布娃娃",
+      "毛绒挂件",
+      "蒙奇奇",
+      "米菲",
+      "三丽鸥",
+      "凯蒂猫",
+      "plushie store",
+      "stuffed toy store",
+      "plushies",
+      "plush dolls",
+      "stuffed animal shop",
+      "Monchhichi",
+      "Miffy",
+      "Hello Kitty plush",
+      "Sanrio plush",
+      "毛绒公仔",
+      "中古毛绒挂件",
+      "卡通毛绒玩具",
+      "plush characters",
+      "second-hand plush charms",
+      "cartoon stuffed toys",
+      "中古布偶",
+      "软布娃娃",
+      "布艺人偶",
+      "vintage cloth dolls",
+      "rag dolls",
+      "fabric dolls",
+      "毛绒套装",
+      "成对玩偶",
+      "公仔礼盒",
+      "plush sets",
+      "matching stuffed animals",
+      "boxed plush dolls",
+      "毛绒玩具店",
+      "中古毛绒玩偶",
+      "布偶",
+      "Plush toy shop",
+      "Stuffed animals",
+      "Cloth dolls",
+      "Plush sets"
+    ]
+  },
+  {
+    "id": "character-goods-shanghai",
+    "store_ids": [
+      "citic-square",
+      "xintiandi-dongtaili",
+      "metro-city"
+    ],
+    "zh": {
+      "label": "动漫周边与角色小物",
+      "summary": "在上海找中古动漫周边、徽章、亚克力、卡片和挂件。带一张参考图，分清单件、套装和不同版本。",
+      "title": "上海中古动漫周边店，找徽章、挂件和角色小物",
+      "intro": "收藏夹里有一张角色小物的照片？到店时把它给店员看。相同角色可能出现在不同系列里，同一幅图也可能做成徽章、卡片或挂件。",
+      "sections": [
+        {
+          "heading": "先把用途说清楚",
+          "body": "挂在包上可以看挂件和布艺小物，放在桌上可以找亚克力立牌，收进册子可以问纸品和卡片。喜欢可动模型的，也可以去看手办。"
+        },
+        {
+          "heading": "留意背面和附件",
+          "body": "徽章看别针能不能扣紧，立牌看底座和插槽，纸卡侧着看折痕。若想补齐一套，核对图案、编号，以及是否附带原来配套的小件。"
+        },
+        {
+          "heading": "把小件平整地带回去",
+          "body": "卡片和纸品夹在硬纸板中间，徽章与亚克力分开放，减少摩擦。找不到同款时，可以拿照片问问还有没有这个角色的其他小物。"
+        }
+      ],
+      "ask": "请问有这个角色的挂件或徽章吗？",
+      "example": "曾经上架的例子有 Hello Kitty 手机挂饰、不二家 Peko 钥匙扣和动漫插画板。"
+    },
+    "en": {
+      "label": "Anime & character goods",
+      "summary": "Hunt for second-hand anime merchandise, character charms, badges and cards in Shanghai. Compare versions and check that small pieces are complete.",
+      "title": "Shopping for Anime & Character Goods in Shanghai",
+      "intro": "Save a photo of the character item you hope to find. The same illustration can turn up on a pin, card or keyring, and the same character may look quite different from one release to another.",
+      "sections": [
+        {
+          "heading": "Choose a format",
+          "body": "Look for charms and fabric accessories to wear on a bag, acrylic stands for a desk or paper goods for an album. If you want something with moving joints, browse the figures as well."
+        },
+        {
+          "heading": "Turn it over",
+          "body": "Check the pin clasp on a badge and the base and slot on a stand. Tilt paper cards to catch creases in the light. If you are completing a set, compare the design and number and ask what is included."
+        },
+        {
+          "heading": "Keep small finds flat",
+          "body": "Sandwich paper goods between stiff cards and separate metal pins from acrylic pieces to avoid scratches. A photo can help staff suggest a different item with the same character."
+        }
+      ],
+      "ask": "Do you have a charm or badge of this character?",
+      "example": "Previous examples include Hello Kitty phone charms, Peko-chan keyrings and illustrated anime boards."
+    },
+    "photo": "characters",
+    "browse": [
+      [
+        "动漫徽章",
+        "anime badges"
+      ],
+      [
+        "动漫卡片",
+        "anime cards"
+      ],
+      [
+        "卡通布艺",
+        "character textiles"
+      ],
+      [
+        "中古挂件",
+        "vintage charms"
+      ],
+      [
+        "动漫谷子店",
+        "anime merch store"
+      ]
+    ],
+    "aliases": [
+      "谷子店",
+      "动漫周边店",
+      "二次元周边",
+      "动漫周边",
+      "中古谷子",
+      "日漫周边",
+      "三丽鸥挂件",
+      "凯蒂猫",
+      "不二家",
+      "挂饰",
+      "anime goods",
+      "anime shop",
+      "character shop",
+      "anime collectibles",
+      "Japanese character goods",
+      "kawaii gifts",
+      "Sanrio charms",
+      "Hello Kitty keychains",
+      "Peko keyring",
+      "动漫徽章",
+      "亚克力立牌",
+      "角色吧唧",
+      "anime badges",
+      "acrylic stands",
+      "character pins",
+      "动漫卡片",
+      "角色纸品",
+      "动漫色纸",
+      "anime cards",
+      "character paper goods",
+      "anime illustration boards",
+      "卡通布艺",
+      "角色毛巾",
+      "动漫布袋",
+      "character textiles",
+      "character towels",
+      "anime fabric bags",
+      "中古挂件",
+      "角色钥匙扣",
+      "复古手机链",
+      "vintage charms",
+      "character keychains",
+      "retro phone straps",
+      "动漫谷子店",
+      "中古周边店",
+      "日系IP小物",
+      "anime merch store",
+      "second-hand character goods",
+      "Japanese character gifts",
+      "中古动漫周边店",
+      "角色周边",
+      "徽章",
+      "卡片",
+      "布艺挂件",
+      "Anime merchandise shop",
+      "Character goods",
+      "Pins & badges",
+      "Acrylic stands",
+      "Trading cards",
+      "Fabric charms"
+    ]
+  },
+  {
+    "id": "vinyl-record-shopping-shanghai",
+    "store_ids": [
+      "metro-city",
+      "citic-square",
+      "xintiandi-dongtaili"
+    ],
+    "zh": {
+      "label": "中古黑胶与唱片影音",
+      "summary": "在上海找中古黑胶唱片、日版唱片、CD 和 MD。看看美罗城、中信泰富和东台里的地址，了解怎样挑盘和打包。",
+      "title": "上海黑胶唱片店指南，去哪里翻中古唱片？",
+      "intro": "如果从徐家汇出发，美罗城四楼可以把唱片、杂货和中古玩具一起逛。南京西路的中信泰富和新天地东台里也有过唱片上架记录。",
+      "sections": [
+        {
+          "heading": "先给店员一条线索",
+          "body": "记不住专辑原名，可以存一张封面或记下歌手和曲名。想淘日本发行的版本，可以再核对唱片编号和标签。找的是 CD 或 MD，先说明介质。"
+        },
+        {
+          "heading": "封套和盘面分开看",
+          "body": "征得同意后，请店员帮忙取盘。看盘面有没有明显划痕、翘曲，核对盘芯标注与封套，双碟专辑要数清张数。能否试听请现场询问。"
+        },
+        {
+          "heading": "带回家前留意尺寸",
+          "body": "大张唱片需要平整的空间，避免把重物压在唱片上。行李很小，可以优先翻小尺寸唱片或音乐碟片。"
+        }
+      ],
+      "ask": "请问这张唱片能试听吗？里面有几张盘？",
+      "example": "往期有过日版音乐专辑、古典音乐唱片和动画主题黑胶。"
+    },
+    "en": {
+      "label": "Vinyl records, CDs & MDs",
+      "summary": "Looking for second-hand vinyl records in Shanghai? Browse BOOMER OFF at Metro City, CITIC Square or Dongtaili and learn how to compare sleeves and discs.",
+      "title": "Where to Browse Second-Hand Vinyl Records in Shanghai",
+      "intro": "In Xujiahui, start at Metro City on the fourth floor. You can look through records, toys and everyday objects on one visit. CITIC Square and Dongtaili have also featured records.",
+      "sections": [
+        {
+          "heading": "Bring a sleeve photo",
+          "body": "If the title is hard to remember, save the artwork or note the artist and a track. To check a Japanese pressing, compare the catalogue number and label. Mention whether you want vinyl, CDs or MiniDiscs."
+        },
+        {
+          "heading": "Check the record separately",
+          "body": "Ask staff before taking a record out. Look for visible scratches and warping, compare the centre label with the sleeve and count the discs in a double album. Ask whether listening is possible."
+        },
+        {
+          "heading": "Allow room for the sleeve",
+          "body": "Keep the sleeve supported and away from pressure. If your luggage is small, a smaller single or CD may fit more comfortably."
+        }
+      ],
+      "ask": "May I listen to this record? How many discs are included?",
+      "example": "Past listings have ranged from Japanese releases and classical LPs to records featuring anime music."
+    },
+    "photo": "vinyl",
+    "browse": [
+      [
+        "二手黑胶唱片",
+        "used vinyl records"
+      ],
+      [
+        "中古CD",
+        "second-hand CDs"
+      ]
+    ],
+    "aliases": [
+      "黑胶店",
+      "唱片店",
+      "二手唱片店",
+      "黑胶唱片店",
+      "日版黑胶唱片",
+      "古典黑胶",
+      "动画唱片",
+      "record store",
+      "record shop",
+      "vinyl shop",
+      "vinyl record store",
+      "vinyl records",
+      "used records",
+      "Japanese vinyl",
+      "anime vinyl",
+      "classical LPs",
+      "二手黑胶唱片",
+      "日版LP",
+      "动画原声黑胶",
+      "used vinyl records",
+      "Japanese LPs",
+      "anime soundtracks on vinyl",
+      "中古CD",
+      "日版音乐碟",
+      "MD碟片",
+      "second-hand CDs",
+      "Japanese music CDs",
+      "MiniDiscs",
+      "中古唱片",
+      "日版黑胶",
+      "CD唱片",
+      "Record shop",
+      "Second-hand vinyl",
+      "Japanese records",
+      "CDs"
+    ]
+  },
+  {
+    "id": "retro-game-shopping-shanghai",
+    "store_ids": [
+      "citic-square",
+      "xintiandi-dongtaili",
+      "metro-city"
+    ],
+    "zh": {
+      "label": "复古游戏机与卡带",
+      "summary": "在上海淘二手掌机、桌面游戏机、游戏卡带和配件。先查机器版本、接口和供电，再问店员能否试机。",
+      "title": "上海复古游戏机与中古卡带，逛店前先记下机型",
+      "intro": "老掌机和卡带很容易看着眼熟，却买回家才发现不匹配。出门前拍下你已有机器的型号、插槽和接口，到店时一起比对。",
+      "sections": [
+        {
+          "heading": "先看要带走哪一部分",
+          "body": "想直接上手玩，可以问掌机或带屏幕的桌面游戏机。给旧设备找游戏，要说明平台、版本和卡带规格。找配件时，将原装接口和型号一起给店员看。"
+        },
+        {
+          "heading": "问清楚怎么测试",
+          "body": "先问有没有合适的电源和测试条件。获准后检查屏幕、音量、按键和读卡情况。有存档功能的游戏，可以问能否正常保存，别覆盖已有资料。"
+        },
+        {
+          "heading": "回家需要的配件",
+          "body": "看清电源标识、线材、充电器和电池盖是否齐全。店里的大型互动装置是陈列体验，想找商品可以直接问在售的机型。"
+        }
+      ],
+      "ask": "这张卡带适配我的机器吗？能试一下按键吗？",
+      "example": "以前出现过 Game Boy Pocket、PS Vita 和 FC 游戏卡带。不同平台和版本的配件要分别核对。"
+    },
+    "en": {
+      "label": "Retro games & handhelds",
+      "summary": "Find retro gaming gear in Shanghai. Bring a model photo to check handheld consoles, tabletop games, game cartridges and accessories at BOOMER OFF.",
+      "title": "Retro Game Shopping in Shanghai: Handhelds & Cartridges",
+      "intro": "Before looking for a retro game in Shanghai, take a photo of your console’s model label, ports and cartridge slot. A familiar-looking cartridge may turn out to be for a different version.",
+      "sections": [
+        {
+          "heading": "Look for the right format",
+          "body": "For a self-contained game, ask about handhelds or tabletop units with a display. For a cartridge, check the platform and region. Bring a connector photo when looking for an accessory."
+        },
+        {
+          "heading": "Ask about testing",
+          "body": "Ask whether a suitable power source is available for a demonstration. With permission, try the screen, controls, sound and cartridge reader. For games with saves, ask whether saving works without overwriting any existing data."
+        },
+        {
+          "heading": "Check the accessories",
+          "body": "Look for the charger, cables and battery cover and read the power label. The oversized display installation is for visitors to enjoy. Ask staff which handhelds are available for purchase."
+        }
+      ],
+      "ask": "Will this cartridge fit my console? May I try the buttons?",
+      "example": "Past finds include Game Boy Pocket and PS Vita handhelds and Famicom cartridges. Check platform and version before buying accessories."
+    },
+    "photo": null,
+    "browse": [
+      [
+        "二手掌机",
+        "second-hand handhelds"
+      ],
+      [
+        "桌面游戏机",
+        "tabletop consoles"
+      ],
+      [
+        "怀旧卡带",
+        "retro game cartridges"
+      ],
+      [
+        "掌机配件",
+        "handheld accessories"
+      ]
+    ],
+    "aliases": [
+      "游戏机店",
+      "怀旧掌机",
+      "二手游戏机",
+      "任天堂掌机",
+      "中古游戏卡带",
+      "复古游戏店",
+      "掌上游戏机",
+      "retro gaming store",
+      "retro video games",
+      "retro game shop",
+      "used consoles",
+      "handheld gaming",
+      "Game Boy Pocket",
+      "PS Vita",
+      "Famicom games",
+      "二手掌机",
+      "复古掌上游戏机",
+      "中古游戏机店",
+      "second-hand handhelds",
+      "retro handheld consoles",
+      "vintage game shop",
+      "桌面游戏机",
+      "怀旧街机",
+      "桌上电子游戏",
+      "tabletop consoles",
+      "mini arcade machines",
+      "electronic tabletop games",
+      "怀旧卡带",
+      "中古游戏卡",
+      "FC卡带",
+      "retro game cartridges",
+      "used game carts",
+      "Famicom cartridges",
+      "掌机配件",
+      "游戏机存储器",
+      "怀旧游戏配件",
+      "handheld accessories",
+      "console memory units",
+      "retro gaming accessories",
+      "复古游戏机",
+      "游戏卡带",
+      "游戏配件",
+      "Retro game store",
+      "Used handheld consoles",
+      "Tabletop games",
+      "Game cartridges",
+      "Gaming accessories"
+    ]
+  },
+  {
+    "id": "audio",
+    "store_ids": [
+      "citic-square",
+      "xintiandi-dongtaili"
+    ],
+    "zh": {
+      "label": "复古随身听与数码家电",
+      "summary": "喜欢老式播放器，可以带上常听的磁带、CD 或 MD，先问能否试机。看清耳机口、电池仓和电源规格。生活小家电也要确认配件是否齐全。",
+      "example": "过往有索尼 Walkman 和松下便携播放器。"
+    },
+    "en": {
+      "label": "Portable audio & electronics",
+      "summary": "Ask about cassette players, CD players and MiniDisc portables. Before testing, check with staff, then look at the headphone jack, battery compartment and power label. Check accessories on small appliances too.",
+      "example": "Previous finds include Sony Walkman and Panasonic portable players."
+    },
+    "photo": null,
+    "browse": [
+      [
+        "中古随身听",
+        "vintage cassette players"
+      ],
+      [
+        "复古小家电",
+        "retro small appliances"
+      ]
+    ],
+    "aliases": [
+      "磁带机",
+      "老式录音机",
+      "CD随身听",
+      "复古音箱",
+      "索尼随身听",
+      "MD机",
+      "vintage electronics",
+      "vintage stereo",
+      "cassette recorder",
+      "Sony Walkman",
+      "Panasonic CD player",
+      "MiniDisc player",
+      "中古随身听",
+      "MD播放器",
+      "便携CD机",
+      "vintage cassette players",
+      "MiniDisc players",
+      "portable CD players",
+      "复古小家电",
+      "卡通电器",
+      "二手桌面电器",
+      "retro small appliances",
+      "character appliances",
+      "second-hand desk gadgets",
+      "复古音响",
+      "CD机",
+      "小家电",
+      "Vintage audio",
+      "Cassette players",
+      "Portable CD players",
+      "Small appliances"
+    ]
+  },
+  {
+    "id": "glass",
+    "store_ids": [
+      "xintiandi-dongtaili",
+      "metro-city",
+      "citic-square"
+    ],
+    "zh": {
+      "label": "玻璃与水晶器皿",
+      "summary": "喜欢刻花杯、水晶酒具或成对的杯子，可以把两只并排放好，看看高度与纹样是否相配。对光看杯沿和杯脚，套装按实物确认件数与材质。",
+      "example": "过去上架过刻花对杯、威士忌杯和带角色图案的玻璃杯。"
+    },
+    "en": {
+      "label": "Glassware & crystal",
+      "summary": "Compare the height and pattern of etched glasses side by side. Check rims and stems against the light, ask how the material is identified and count the pieces in a boxed set.",
+      "example": "Past finds include etched pairs, whisky tumblers and character drinking glasses."
+    },
+    "photo": null,
+    "browse": [
+      [
+        "复古玻璃杯",
+        "vintage drinking glasses"
+      ],
+      [
+        "水晶酒杯",
+        "crystal glasses"
+      ],
+      [
+        "玻璃杯礼盒",
+        "boxed glassware"
+      ]
+    ],
+    "aliases": [
+      "玻璃器皿",
+      "复古酒杯",
+      "威士忌杯",
+      "crystal glassware",
+      "whiskey glasses",
+      "vintage tumblers",
+      "复古玻璃杯",
+      "刻花对杯",
+      "卡通玻璃杯",
+      "vintage drinking glasses",
+      "etched glasses",
+      "character glassware",
+      "水晶酒杯",
+      "威士忌对杯",
+      "中古酒具",
+      "crystal glasses",
+      "whisky tumblers",
+      "vintage barware",
+      "玻璃杯礼盒",
+      "水晶对杯",
+      "成套玻璃器皿",
+      "boxed glassware",
+      "crystal glass pairs",
+      "glassware sets",
+      "中古玻璃杯",
+      "水晶酒具",
+      "杯具礼盒",
+      "Vintage glassware",
+      "Crystal stemware",
+      "Boxed glass sets"
+    ]
+  },
+  {
+    "id": "home",
+    "store_ids": [
+      "xintiandi-dongtaili",
+      "citic-square",
+      "metro-city"
+    ],
+    "zh": {
+      "label": "家居与日用杂货",
+      "summary": "淘灯具、收纳盒、花器或小摆件前，记下家中搁板的宽度。搪瓷、金属、木竹和塑料器皿按材质看磨损，带盖的生活小物记得试试开合。",
+      "example": "以往有过卡通收纳盒、首饰盒和复古花瓶。"
+    },
+    "en": {
+      "label": "Homeware & everyday objects",
+      "summary": "Measure your shelf before looking for lamps, small vases, ornaments and storage boxes. Check the finish on metal, enamel, bamboo, wood and plastic pieces. Try the lids on small containers.",
+      "example": "Past finds include character storage cases, jewellery boxes and vases."
+    },
+    "photo": null,
+    "browse": [
+      [
+        "搪瓷器皿",
+        "vintage enamelware"
+      ],
+      [
+        "木竹器皿",
+        "wooden and bamboo tableware"
+      ],
+      [
+        "复古台灯",
+        "retro desk lamps"
+      ],
+      [
+        "中古花器",
+        "vintage flower vessels"
+      ],
+      [
+        "复古收纳盒",
+        "vintage storage boxes"
+      ],
+      [
+        "中古杂货店",
+        "second-hand variety store"
+      ]
+    ],
+    "aliases": [
+      "生活杂货店",
+      "中古杂货",
+      "杂货铺",
+      "伴手礼店",
+      "礼物店",
+      "日式杂货",
+      "Japanese gifts",
+      "gift shop",
+      "unique souvenirs",
+      "vintage home decor",
+      "secondhand home goods",
+      "搪瓷器皿",
+      "金属餐具",
+      "复古搪瓷杯",
+      "vintage enamelware",
+      "metal tableware",
+      "enamel mugs",
+      "木竹器皿",
+      "塑料餐具",
+      "复古托盘",
+      "wooden and bamboo tableware",
+      "retro plastic tableware",
+      "vintage trays",
+      "复古台灯",
+      "卡通造型灯",
+      "中古灯具",
+      "retro desk lamps",
+      "character lamps",
+      "vintage lighting",
+      "中古花器",
+      "复古花瓶",
+      "小型摆件",
+      "vintage flower vessels",
+      "retro vases",
+      "small ornaments",
+      "复古收纳盒",
+      "桌面装饰",
+      "首饰盒",
+      "vintage storage boxes",
+      "desk decorations",
+      "jewellery boxes",
+      "中古杂货店",
+      "日系生活杂货",
+      "旅行伴手礼",
+      "second-hand variety store",
+      "Japanese lifestyle goods",
+      "small souvenirs",
+      "中古家居店",
+      "生活杂货",
+      "收纳装饰",
+      "复古灯具",
+      "花瓶摆件",
+      "Vintage homeware",
+      "Everyday objects",
+      "Storage & decor",
+      "Lamps",
+      "Vases",
+      "Enamelware"
+    ]
+  },
+  {
+    "id": "paper",
+    "store_ids": [
+      "xintiandi-dongtaili",
+      "citic-square"
+    ],
+    "zh": {
+      "label": "文具、书刊与纸品",
+      "summary": "喜欢旧杂志、笔记本、文件夹或海报，可以看看内页、装订和折角。找一套书写工具时，先问能否试写，纸品带回家时夹在文件夹里。",
+      "example": "过往有过史努比文件夹和三丽鸥笔记本。"
+    },
+    "en": {
+      "label": "Stationery, books & prints",
+      "summary": "Check the binding, inside pages and corners of magazines, notebooks and prints. Ask before testing pens. A folder makes useful packing for paper souvenirs and posters.",
+      "example": "Past finds include Snoopy folders and Sanrio notebooks."
+    },
+    "photo": null,
+    "browse": [
+      [
+        "二手杂志",
+        "second-hand magazines"
+      ],
+      [
+        "中古文具",
+        "vintage stationery"
+      ],
+      [
+        "卡通笔记本",
+        "character notebooks"
+      ],
+      [
+        "中古海报",
+        "vintage posters"
+      ]
+    ],
+    "aliases": [
+      "文具店",
+      "日式文具",
+      "纸品店",
+      "三丽鸥文具",
+      "史努比文件夹",
+      "Japanese stationery shop",
+      "vintage paper goods",
+      "Sanrio stationery",
+      "Snoopy folders",
+      "二手杂志",
+      "中古书刊",
+      "日文书",
+      "second-hand magazines",
+      "vintage books",
+      "Japanese books",
+      "中古文具",
+      "卡通笔盒",
+      "复古书写工具",
+      "vintage stationery",
+      "character pencil cases",
+      "retro writing tools",
+      "卡通笔记本",
+      "复古信封",
+      "文件夹",
+      "character notebooks",
+      "vintage envelopes",
+      "document folders",
+      "中古海报",
+      "怀旧印刷品",
+      "插画版画",
+      "vintage posters",
+      "retro printed ephemera",
+      "illustration prints",
+      "中古文具店",
+      "二手书刊",
+      "纸品本册",
+      "海报印刷品",
+      "Vintage stationery",
+      "Second-hand books & magazines",
+      "Notebooks",
+      "Posters & prints"
+    ]
+  },
+  {
+    "id": "accessories",
+    "store_ids": [
+      "xintiandi-dongtaili",
+      "metro-city"
+    ],
+    "zh": {
+      "label": "包袋与服饰配件",
+      "summary": "从零钱包、卡包到帽子和围巾，先看是否适合自己的尺寸。带拉链的小包试一下开合，再看内衬、边角和手柄处有没有磨损。",
+      "example": "以前出现过史努比钱包、卡通零钱包和羊毛围巾。"
+    },
+    "en": {
+      "label": "Bags & fashion accessories",
+      "summary": "Check how your cards fit in a wallet or pouch. Examine zips, lining, handles and corners for wear. For hats and scarves, compare measurements and care labels.",
+      "example": "Previous examples include Snoopy wallets, character purses and wool scarves."
+    },
+    "photo": null,
+    "browse": [
+      [
+        "中古零钱包",
+        "second-hand coin purses"
+      ],
+      [
+        "复古围巾",
+        "vintage scarves"
+      ],
+      [
+        "中古发饰",
+        "vintage hair accessories"
+      ]
+    ],
+    "aliases": [
+      "手提包",
+      "复古小包",
+      "钱包",
+      "毛巾手帕",
+      "丝巾",
+      "vintage accessories",
+      "small purses",
+      "Snoopy wallets",
+      "wool scarves",
+      "中古零钱包",
+      "复古手提包",
+      "卡通卡包",
+      "second-hand coin purses",
+      "retro handbags",
+      "character card holders",
+      "复古围巾",
+      "中古帽子",
+      "丝巾手帕",
+      "vintage scarves",
+      "vintage hats",
+      "silk scarves and handkerchiefs",
+      "中古发饰",
+      "卡通发圈",
+      "复古穿搭配件",
+      "vintage hair accessories",
+      "character hair ties",
+      "retro fashion accessories",
+      "中古包袋",
+      "帽子配饰",
+      "Vintage bags",
+      "Scarves",
+      "Hats & accessories"
+    ]
+  },
+  {
+    "id": "clocks",
+    "store_ids": [
+      "citic-square",
+      "xintiandi-dongtaili",
+      "metro-city"
+    ],
+    "zh": {
+      "label": "复古钟表",
+      "summary": "从卡通闹钟、翻页座钟到挂钟和腕表，先看表盘、机芯标注和电池仓。想用闹铃，记得请店员示范设置和响铃。",
+      "example": "过去上架过翻页钟、角色挂钟和卡通闹钟。"
+    },
+    "en": {
+      "label": "Clocks & watches",
+      "summary": "Look for character alarm clocks, flip clocks, wall clocks or the occasional watch. Check the face and battery compartment and ask for a demonstration of the alarm or setting controls.",
+      "example": "Previous finds include flip clocks, character wall clocks and novelty alarms."
+    },
+    "photo": null,
+    "browse": [
+      [
+        "复古腕表",
+        "vintage wristwatches"
+      ],
+      [
+        "复古挂钟",
+        "retro wall clocks"
+      ],
+      [
+        "中古座钟",
+        "vintage desk clocks"
+      ],
+      [
+        "怀旧闹钟",
+        "vintage alarm clocks"
+      ]
+    ],
+    "aliases": [
+      "中古表",
+      "手表",
+      "怀旧桌钟",
+      "卡通时钟",
+      "卡通挂钟",
+      "vintage timepieces",
+      "retro alarm clocks",
+      "vintage watches",
+      "复古腕表",
+      "中古手表",
+      "角色手表",
+      "vintage wristwatches",
+      "second-hand watches",
+      "character watches",
+      "复古挂钟",
+      "卡通墙钟",
+      "中古壁钟",
+      "retro wall clocks",
+      "character wall clocks",
+      "vintage wall clocks",
+      "中古座钟",
+      "翻页时钟",
+      "复古台钟",
+      "vintage desk clocks",
+      "flip clocks",
+      "retro mantel clocks",
+      "怀旧闹钟",
+      "卡通闹钟",
+      "床头闹钟",
+      "vintage alarm clocks",
+      "character alarm clocks",
+      "bedside clocks",
+      "中古钟表",
+      "腕表",
+      "挂钟",
+      "座钟",
+      "闹钟",
+      "Vintage clocks",
+      "Wristwatches",
+      "Wall clocks",
+      "Desk clocks",
+      "Alarm clocks"
+    ]
+  }
+]

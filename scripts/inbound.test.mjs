@@ -9,10 +9,14 @@ const stores=JSON.parse(read('seo/stores.en.json'));
 const {origin,faq}=JSON.parse(read('seo/content.en.json'));
 const guides=JSON.parse(read('seo/guides.en.json'));
 const pages=['en/index.html',...stores.map(s=>'en/'+s.id+'/index.html'),...guides.map(g=>'en/guides/'+g.id+'/index.html')];
-test('all English pages are static, accessible and uniquely canonical',()=>{
+const topics=JSON.parse(read('seo/shopping.json'));
+for (const lang of ['en','zh']) {
+ pages.push(lang+'/categories/index.html',...topics.filter(t=>t[lang].title).map(t=>lang+'/guides/'+t.id+'/index.html'));
+}
+test('all visitor pages are static, accessible and uniquely canonical',()=>{
  for(const file of pages){
   const d=new JSDOM(read('dist/'+file)).window.document;
-  assert.equal(d.documentElement.lang,'en');
+  assert.equal(d.documentElement.lang,file.startsWith('zh/')?'zh-CN':'en');
   assert.equal(d.querySelectorAll('h1').length,1);
   assert.ok(d.querySelector('meta[name=description]').content);
   assert.equal(d.querySelector('link[rel=canonical]').href,origin+'/'+file.replace('index.html',''));
@@ -53,7 +57,8 @@ test('store schema and visible addresses match source; no invented contact or ge
 test('sitemap and language alternates match generated pages',()=>{
  const sitemap=new JSDOM(read('dist/sitemap.xml'),{contentType:'text/xml'}).window.document;
  const locs=[...sitemap.getElementsByTagName('loc')].map(x=>x.textContent);
- assert.deepEqual(locs,[origin+'/',...pages.map(p=>origin+'/'+p.replace('index.html',''))]);
+ assert.equal(new Set(locs).size,locs.length);
+ assert.deepEqual(locs.sort(),[origin+'/',...pages.map(p=>origin+'/'+p.replace('index.html',''))].sort());
  const zh=new JSDOM(read('dist/index.html')).window.document;
  const en=new JSDOM(read('dist/en/index.html')).window.document;
  for(const locale of ['en','zh-CN','x-default']) assert.equal(zh.querySelector('link[hreflang="'+locale+'"]').href,en.querySelector('link[hreflang="'+locale+'"]').href);
@@ -68,4 +73,83 @@ test('visitor articles have unique text, schema, and verified store links',()=>{
  for(const id of g.store_ids){assert.ok(d.querySelector('a[href="/en/'+id+'/"]'));assert.ok(d.body.textContent.includes(stores.find(s=>s.id===id).address_en));}
  for(const sec of g.sections)assert.ok(d.body.textContent.includes(sec.body));
  }
+});
+
+test('all directory anchors, store links and bilingual alternatives resolve to the intended target',()=>{
+ const docs=new Map(pages.map(file=>['/'+file.replace('index.html',''),new JSDOM(read('dist/'+file)).window.document]));
+ const titles=new Set(),descriptions=new Set();
+ for(const [link,doc] of docs){
+  assert.ok(!titles.has(doc.title));titles.add(doc.title);
+  const desc=doc.querySelector('meta[name=description]').content;
+  assert.ok(!descriptions.has(desc));descriptions.add(desc);
+  assert.doesNotMatch(doc.body.textContent,/6\.9|TODO_CONFIRM|\bundefined\b|待核实|待确认/);
+  const ids=[...doc.querySelectorAll('[id]')].map(el=>el.id);
+  assert.equal(new Set(ids).size,ids.length,link+' duplicate ID');
+  for(const anchor of doc.querySelectorAll('a[href]')){
+   const url=new URL(anchor.getAttribute('href'),origin+link);
+   if(url.origin!==origin||url.pathname==='/')continue;
+   const target=docs.get(url.pathname);
+   assert.ok(target,link+' -> '+url.pathname);
+   if(url.hash)assert.ok(target.getElementById(url.hash.slice(1)),link+' -> '+url.hash);
+  }
+  if(link==='/en/'||!doc.querySelector('link[hreflang]'))continue;
+  for(const locale of ['en','zh-CN','x-default']){
+   const dest=doc.querySelector('link[hreflang="'+locale+'"]').href;
+   const target=docs.get(new URL(dest).pathname);
+   assert.ok(target);
+   assert.equal(target.querySelector('link[hreflang="'+doc.documentElement.lang+'"]').href,origin+link);
+  }
+ }
+});
+test('14 topics, two browse directories, 8 paired guides, relevant Shanghai stores only',()=>{
+ assert.equal(topics.length,14);
+ assert.equal(topics.filter(t=>t.en.title).length,8);
+ assert.equal(pages.length,25);
+ for(const lang of ['en','zh']){
+  const hub=new JSDOM(read('dist/'+lang+'/categories/index.html')).window.document;
+  assert.equal(hub.querySelectorAll('article.entry').length,topics.length);
+  for(const t of topics){
+   const entry=hub.getElementById(t.id);
+   assert.ok(entry.textContent.includes(t[lang].label));
+   if(!t[lang].title)continue;
+   const dest='/'+lang+'/guides/'+t.id+'/';
+   assert.ok(entry.querySelector('a[href="'+dest+'"]'));
+   const doc=new JSDOM(read('dist'+dest+'index.html')).window.document;
+   const data=JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+   assert.equal(data[0].headline,doc.querySelector('h1').textContent);
+   assert.equal(data[0].inLanguage,doc.documentElement.lang);
+   assert.ok(doc.querySelector('link[hreflang="zh-CN"]'));
+   assert.equal(doc.querySelectorAll('.places .card').length,t.store_ids.length);
+   for(const id of t.store_ids){
+    const s=stores.find(x=>x.id===id);
+    assert.equal(s.city,'Shanghai');
+    assert.ok(doc.getElementById(id).textContent.includes(s.address_zh));
+   }
+   assert.ok(doc.body.textContent.includes(t.zh.ask));
+   assert.ok(doc.body.textContent.includes(t.en.ask));
+  }
+ }
+ for(const [index,zh,en] of [[0,'中古玩具店','toy store'],[1,'中古首饰店','vintage jewelry'],[2,'中古瓷器店','vintage ceramics'],[3,'CCD 相机','digicams']]){
+  const t=topics[index];
+  assert.ok(t.zh.title.includes(zh));assert.ok(t.en.title.toLowerCase().includes(en));
+ }
+});
+
+test('bilingual in-page search understands broad terms, fine categories, spelling and neighbourhoods',()=>{
+ const html=read('dist/en/categories/index.html');
+ const win=new JSDOM(html,{runScripts:'outside-only'}).window;
+ win.eval(read('dist/en/directory.js'));
+ const box=win.document.querySelector('#category-filter input');
+ for(const [q,topic] of [['上海玩具店',0],['中古玩具店',0],['toy stores in Shanghai',0],['sofubi',0],['新天地中古首饰店',1],['vintage jewellery shop near Xintiandi',1],['jewelry store',1],['中古瓷器店',2],['Wedgwood',2],['CCD相机店',3],['上海徐家汇滑盖卡片机',3],['Sony Cyber-shot',3],['digicam shop Shanghai',3],['Hello Kitty plush',4],['卡通挂钟',13],['wheretobuyvinylrecords',6]]){
+  box.value=q;box.dispatchEvent(new win.Event('input'));
+  assert.equal(win.document.getElementById(topics[topic].id).hidden,false,q);
+ }
+ for(const t of topics)for(const alias of t.aliases){
+  box.value=alias;box.dispatchEvent(new win.Event('input'));
+  assert.equal(win.document.getElementById(t.id).hidden,false,alias);
+ }
+ box.value='no-such-category';box.dispatchEvent(new win.Event('input'));
+ assert.equal(win.document.querySelectorAll('.entry:not([hidden])').length,0);
+ win.document.querySelector('#category-filter button').click();
+ assert.equal(win.document.querySelectorAll('.entry:not([hidden])').length,topics.length);
 });
