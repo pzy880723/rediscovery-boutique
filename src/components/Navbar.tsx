@@ -31,16 +31,20 @@ const Navbar = () => {
               {item.label}
             </a>
           ))}
+          <a href="/en/" lang="en" className="text-sm font-semibold text-primary">English</a>
         </div>
 
         {/* Mobile toggle */}
-        <button
-          className="md:hidden text-foreground"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="flex items-center gap-4 md:hidden">
+          <a href="/en/" lang="en" className="text-sm font-semibold text-primary">English</a>
+          <button
+            className="md:hidden text-foreground"
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
