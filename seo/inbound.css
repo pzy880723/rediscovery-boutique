@@ -29,3 +29,10 @@ html[lang="zh-CN"] h1,html[lang="zh-CN"] h2{line-height:1.32;letter-spacing:0}ht
 .searchbox :focus-visible{outline:2px solid var(--red);outline-offset:-3px}
 #category-filter output:not(:empty){display:block;padding-top:8px;color:var(--muted)}
 [hidden]{display:none!important}.entry#retro-toys-collectibles-shanghai img,img[src$="store-9.webp"]{object-position:center 31%}
+.locale,.locale .quick,.language-bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
+.locale{padding-block:18px}.locale .quick{margin:0}.language-bar{margin:0 0 20px}
+.regional{margin:44px 0}.regional .directory{margin-top:28px}.regional h3{font-size:23px;line-height:1.35;margin:0}
+.regional .ask{margin:14px 0;padding:12px 20px}.regional .ask p[lang="zh-CN"]{font-weight:650}
+:lang(ru),.regional h3{overflow-wrap:anywhere}html[lang="ko"] main{word-break:keep-all;overflow-wrap:anywhere}
+:is(html[lang="ko"],html[lang="ja"],html[lang="zh-Hant"]) h1{letter-spacing:-.015em;line-height:1.27}
+h1,.card h2,.card h3{text-wrap:balance}

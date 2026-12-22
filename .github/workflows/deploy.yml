@@ -1,12 +1,17 @@
 name: Deploy to Server
 
 on:
+  workflow_dispatch:
   push:
     branches: [ main ]
 
 jobs:
   build-and-deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    concurrency: boomeroff-production
+    permissions:
+      contents: read
 
     steps:
       - name: Checkout code
@@ -24,6 +29,11 @@ jobs:
       - name: Build project
         run: npm run build
 
+      - name: Check search pages and simulate release
+        run: |
+          npm run test:seo
+          python3 scripts/check-release.py
+
       - name: Verify dist exists
         run: |
           ls -la dist
@@ -31,7 +41,7 @@ jobs:
 
       - name: Archive dist
         run: |
-          tar -czf dist.tar.gz dist
+          tar -czf dist.tar.gz dist scripts/publish-static.py
           ls -lh dist.tar.gz
 
       - name: Prepare remote directory
@@ -40,25 +50,16 @@ jobs:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USER }}
           password: ${{ secrets.SERVER_PASS }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
           port: ${{ secrets.SERVER_PORT || '22' }}
           script: |
             set -e
-            REMOTE_DIR="/tmp/boomeroff-${{ github.run_id }}"
-            echo "=== Diagnostics ==="
-            whoami
-            pwd
-            echo "HOME=$HOME"
-            df -h | head -5
-            echo "=== Sudo check ==="
-            if sudo -n true 2>/dev/null; then
-              echo "sudo: OK (NOPASSWD)"
-            else
-              echo "sudo: NOT available without password"
-            fi
-            echo "=== Prepare staging dir ==="
-            mkdir -p "$REMOTE_DIR"
-            rm -rf "$REMOTE_DIR"/*
-            test -w "$REMOTE_DIR" && echo "staging dir writable: OK"
+            REMOTE_DIR="/tmp/boomeroff-${{ github.run_id }}-${{ github.run_attempt }}"
+            sudo -n test -f /var/www/boomeroff/index.html
+            command -v python3 >/dev/null
+            umask 077
+            mkdir -- "$REMOTE_DIR"
+            test -w "$REMOTE_DIR"
 
       - name: Upload archive via SCP
         uses: appleboy/scp-action@v0.1.7
@@ -66,9 +67,10 @@ jobs:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USER }}
           password: ${{ secrets.SERVER_PASS }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
           port: ${{ secrets.SERVER_PORT || '22' }}
           source: "dist.tar.gz"
-          target: "/tmp/boomeroff-${{ github.run_id }}/"
+          target: "/tmp/boomeroff-${{ github.run_id }}-${{ github.run_attempt }}/"
 
       - name: Publish to web root
         uses: appleboy/ssh-action@v1.0.3
@@ -76,10 +78,11 @@ jobs:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USER }}
           password: ${{ secrets.SERVER_PASS }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
           port: ${{ secrets.SERVER_PORT || '22' }}
           script: |
             set -e
-            REMOTE_DIR="/tmp/boomeroff-${{ github.run_id }}"
+            REMOTE_DIR="/tmp/boomeroff-${{ github.run_id }}-${{ github.run_attempt }}"
             echo "=== Uploaded files ==="
             ls -la "$REMOTE_DIR"
             test -f "$REMOTE_DIR/dist.tar.gz" || { echo "ERROR: dist.tar.gz missing in upload"; exit 1; }
@@ -89,16 +92,17 @@ jobs:
             test -f "$REMOTE_DIR/dist/index.html" || { echo "ERROR: index.html missing after extract"; exit 1; }
             ls -la "$REMOTE_DIR/dist" | head -20
 
-            echo "=== Publishing to /var/www/boomeroff ==="
-            if sudo -n true 2>/dev/null; then
-              sudo mkdir -p /var/www/boomeroff
-              sudo rm -rf /var/www/boomeroff/*
-              sudo cp -a "$REMOTE_DIR/dist/." /var/www/boomeroff/
-              sudo chown -R www-data:www-data /var/www/boomeroff/ || true
-              sudo rm -rf "$REMOTE_DIR"
-              echo "Publish: DONE"
-            else
-              echo "ERROR: sudo not available without password."
-              echo "Fix: allow the deploy user to publish without interactive sudo, or make /var/www/boomeroff writable by the deploy user."
-              exit 1
-            fi
+            sudo -n python3 -I "$REMOTE_DIR/scripts/publish-static.py" --publish
+
+      - name: Check that production serves the new search pages
+        run: node scripts/notify-search.mjs
+
+      - name: Notify IndexNow for the first release of the proof file
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BEFORE"
+          if git diff --name-only "$BEFORE" HEAD -- public | grep -Eq '^public/[a-f0-9]{32}\.txt$'; then
+            node scripts/notify-search.mjs --submit
+          fi
