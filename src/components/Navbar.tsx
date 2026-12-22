@@ -5,7 +5,7 @@ import logo from "@/assets/logo.png";
 const navItems = [
   { label: "关于我们", href: "#about" },
   { label: "品牌理念", href: "#philosophy" },
-  { label: "时间的宝藏", href: "#categories" },
+  { label: "品类指南", href: "/zh/categories/" },
   { label: "门店信息", href: "#stores" },
   { label: "招商加盟", href: "#partnership" },
 ];
@@ -31,16 +31,20 @@ const Navbar = () => {
               {item.label}
             </a>
           ))}
+          <a href="/en/" lang="en" className="text-sm font-semibold text-primary">English</a>
         </div>
 
         {/* Mobile toggle */}
-        <button
-          className="md:hidden text-foreground"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="flex items-center gap-4 md:hidden">
+          <a href="/en/" lang="en" className="text-sm font-semibold text-primary">English</a>
+          <button
+            className="md:hidden text-foreground"
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}

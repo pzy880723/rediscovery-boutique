@@ -45,11 +45,18 @@ const CategoriesSection = () => {
         >
           <p className="text-xs tracking-[0.3em] text-primary uppercase mb-2">取扱商品</p>
           <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
-            时间的宝藏
+            按品类逛 BOOMER OFF
           </h2>
           <p className="text-muted-foreground text-sm md:text-base max-w-xl mx-auto">
             在 BOOMER OFF，超过 30,000 件独一无二的商品每日更新，等待你的探索。
           </p>
+          <div className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-3 text-sm">
+            <a className="underline underline-offset-4" href="/zh/guides/retro-toys-collectibles-shanghai/">中古玩具店</a>
+            <a className="underline underline-offset-4" href="/zh/guides/vintage-jewelry-shanghai/">中古首饰店</a>
+            <a className="underline underline-offset-4" href="/zh/guides/japanese-vintage-ceramics-shanghai/">中古瓷器店</a>
+            <a className="underline underline-offset-4" href="/zh/guides/ccd-digicams-shanghai/">CCD 相机</a>
+            <a className="font-semibold text-primary" href="/zh/categories/">全部品类 →</a>
+          </div>
         </motion.div>
       </div>
 

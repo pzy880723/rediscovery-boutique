@@ -1,0 +1,54 @@
+{
+  "origin": "https://boomeroff.com",
+  "title": "Japanese Vintage & Thrift Stores in Shanghai | BOOMER OFF Vintage",
+  "description": "Find BOOMER OFF in Shanghai and Wenzhou. Plan your visit for vintage toys, Japanese ceramics, jewellery, CCD cameras, vinyl and everyday finds.",
+  "intro": "Explore BOOMER OFF in Shanghai and Wenzhou. Come for Japanese retro toys, vintage ceramics or jewellery, then dig through the shelves for a compact camera, a favourite record or a small souvenir. Our second-hand selection changes from shop to shop.",
+  "short": "BOOMER OFF Vintage — affordable Japanese and European second-hand finds, from toys, cups and jewellery to retro cameras and vinyl.",
+  "faq": [
+    {
+      "question": "What does BOOMER OFF Vintage sell?",
+      "answer": "Browse vintage toys, figures, plush dolls, character goods, ceramics, jewellery, CCD cameras, records, retro games and everyday objects. Selections change by store."
+    },
+    {
+      "question": "Where are the stores?",
+      "answer": "Three stores in Shanghai — CITIC Square on Nanjing West Road, Xintiandi Dongtaili, and Metro City in Xujiahui — plus one in the Shuomen historic district of Wenzhou."
+    },
+    {
+      "question": "Is it expensive?",
+      "answer": "Expect everyday second-hand finds at a range of prices. Check the label on each piece, especially when comparing single items and sets."
+    },
+    {
+      "question": "Can I visit if I do not speak Chinese?",
+      "answer": "Yes. Save the bilingual shop address and floor information from the store page so you can show it to a taxi driver or mall staff. Amap or Apple Maps can help you search for the location in China; check the unit and floor when you arrive."
+    },
+    {
+      "question": "Can I pay with an overseas card?",
+      "answer": "Accepted payment methods may differ by location. Ask staff before purchasing whether your card or payment app is accepted. Do not assume a particular foreign card or app will work."
+    },
+    {
+      "question": "Can I buy a small souvenir in Shanghai?",
+      "answer": "Look for compact, affordable second-hand items such as character keyrings, mugs, small figures and ceramics. Stock changes, so check the price and condition in person."
+    }
+  ],
+  "gallery": [
+    {
+      "url": "/en-media/store-3.webp",
+      "alt": "Vintage ceramics and teaware displayed on shelves at BOOMER OFF"
+    },
+    {
+      "url": "/en-media/store-6.webp",
+      "alt": "Orange elephant display surrounded by retro finds at BOOMER OFF"
+    },
+    {
+      "url": "/en-media/store-9.webp",
+      "alt": "Retro character toys on display at BOOMER OFF"
+    }
+  ],
+  "press": {
+    "title": "A Tiny Basement Shop Full of Old Japanese Toys",
+    "publication": "SmartShanghai",
+    "date": "March 27, 2026",
+    "url": "https://www.smartshanghai.com/articles/shopping/a-tiny-basement-shop-full-of-old-japanese-toys",
+    "summary": "An independent English-language feature on our CITIC Square shop, its Japanese retro collectibles, ceramics and the experience of browsing."
+  }
+}

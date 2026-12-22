@@ -1,0 +1,61 @@
+[
+  {
+    "id": "xintiandi-vintage-shopping",
+    "title": "Vintage Shopping Near Xintiandi, Shanghai",
+    "description": "A practical vintage-shopping stop around Xintiandi and the former Dongtai Road antiques-market area: where to find BOOMER OFF, what to look for and how to reach the shop.",
+    "intro": "If you are exploring Xintiandi and want a small shopping stop that feels different from the usual malls, visit Dongtaili to browse everyday second-hand treasures. This is a present-day shop near the former Dongtai Road antiques-market neighbourhood, not a revival of the old open-air market.",
+    "store_ids": [
+      "xintiandi-dongtaili",
+      "citic-square"
+    ],
+    "sections": [
+      {
+        "heading": "Find us in Dongtaili",
+        "body": "BOOMER OFF Vintage is in Building D, on B2, unit D-LG271. The primary street address is 368 South Xizang Road; 111 Ji'an Road is an alternative entrance. Laoximen station (Lines 8 and 10) is nearby. Once you reach the development, check the mall directory for Building D and the B2 level rather than relying on a street-level map pin."
+      },
+      {
+        "heading": "What you might find",
+        "body": "Browse Japanese and European second-hand ceramics, retro toys, mugs, vinyl records, jewellery and small everyday curios. Stock changes as pieces find new owners, so take time to look through the baskets and shelves rather than searching for one guaranteed item."
+      },
+      {
+        "heading": "Choose an easy-to-pack souvenir",
+        "body": "A small cup, spoon, keyring or vintage figurine can make a personal keepsake. Check the item's condition and price in person. If you choose something fragile, ask staff how it can be packed before carrying it on the rest of your trip."
+      },
+      {
+        "heading": "Words that can help on the way",
+        "body": "Show the Chinese address below to mall staff or a taxi driver. You can also ask: 请问D栋地下二层怎么走？ (How do I get to B2 of Building D?) or 这件多少钱？ (How much is this?)."
+      },
+      {
+        "heading": "Another stop on Nanjing West Road",
+        "body": "If your trip includes Jing'an and Nanjing West Road, our original flagship is inside CITIC Square, LG/B1, Unit B16. Compare the two locations below and pick whichever fits your itinerary."
+      }
+    ]
+  },
+  {
+    "id": "wenzhou-shuomen-vintage-shopping",
+    "title": "Vintage Shopping in Wenzhou’s Shuomen Historic District",
+    "description": "Visit BOOMER OFF Vintage in Wenzhou’s Shuomen historic neighbourhood. Find the Wangjiangli shop, browse second-hand souvenirs and save the Chinese address.",
+    "intro": "If you are exploring the historic Shuomen area of Wenzhou, take a break from sightseeing with a visit to BOOMER OFF Vintage. The Wenzhou shop mixes second-hand everyday treasures with the character of the old port neighbourhood.",
+    "store_ids": [
+      "shuomen-wenzhou"
+    ],
+    "sections": [
+      {
+        "heading": "Find our shop in Wangjiangli",
+        "body": "Find unit WJ-8 in Wangjiangli, in the Shuomen Historic District of Lucheng. Save the Chinese address below and show it to a driver or local shop staff to ask for directions."
+      },
+      {
+        "heading": "What to look for",
+        "body": "Browse the second-hand shelves for small souvenirs. If you are interested in local crafts, ask which pieces are newly made and which are second-hand. The selection changes with each visit."
+      },
+      {
+        "heading": "Bring home an everyday keepsake",
+        "body": "Compact figures, small ceramic pieces and other objects can make memorable personal souvenirs. Check each item’s condition and price, and ask about packing before carrying fragile purchases with you."
+      },
+      {
+        "heading": "Plan a short shopping stop",
+        "body": "Use the bilingual address below to find the unit in the historic neighbourhood. If you need the current opening time or specific payment method, ask staff or check an updated listing before making a special trip."
+      }
+    ]
+  }
+]
