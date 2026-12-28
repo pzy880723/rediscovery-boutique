@@ -12,8 +12,10 @@ const pages=['en/index.html',...stores.map(s=>'en/'+s.id+'/index.html'),...guide
 const regions=JSON.parse(read('seo/regions.json'));
 pages.push(...Object.keys(regions).map(code=>code.toLowerCase()+'/index.html'),...stores.map(s=>'zh/'+s.id+'/index.html'));
 const topics=JSON.parse(read('seo/shopping.json'));
+const trips=JSON.parse(read('seo/shopping-trips.json'));
+const questions=JSON.parse(read('seo/shop-questions.json'));
 for (const lang of ['en','zh']) {
- pages.push(lang+'/categories/index.html',...topics.filter(t=>t[lang].title).map(t=>lang+'/guides/'+(t.slug||t.id)+'/index.html'));
+ pages.push(...trips.map(t=>lang+'/guides/'+t.slug+'/index.html'),lang+'/categories/index.html',...topics.filter(t=>t[lang].title).map(t=>lang+'/guides/'+(t.slug||t.id)+'/index.html'));
 }
 test('all visitor pages are static, accessible and uniquely canonical',()=>{
  for(const file of pages){
@@ -106,7 +108,7 @@ test('all directory anchors, store links and bilingual alternatives resolve to t
 test('14 topics, two browse directories, 14 paired guides, relevant Shanghai stores only',()=>{
  assert.equal(topics.length,14);
  assert.ok(topics.every(t=>t.en.title && t.zh.title));
- assert.equal(pages.length,45);
+ assert.equal(pages.length,53);
  for(const lang of ['en','zh']){
   const hub=new JSDOM(read('dist/'+lang+'/categories/index.html')).window.document;
   assert.equal(hub.querySelectorAll('article.entry').length,topics.length);
@@ -128,6 +130,8 @@ test('14 topics, two browse directories, 14 paired guides, relevant Shanghai sto
     assert.equal(s.city,'Shanghai');
     assert.ok(doc.getElementById(id).textContent.includes(s.address_zh));
    }
+   assert.equal(doc.querySelectorAll('.shop-question').length,2);
+   for(const q of questions[t.id]) for(const txt of q[lang]) assert.ok(doc.querySelector('.copy').textContent.includes(txt));
    assert.ok(doc.body.textContent.includes(t.zh.ask));
    assert.ok(doc.body.textContent.includes(t.en.ask));
   }
@@ -147,7 +151,10 @@ test('bilingual in-page search understands broad terms, fine categories, spellin
   ['where can I find clip-on earrings near Xintiandi?',1],['上海新天地东台里中古胸针店',1],
   ['中古首飾店',1],['新天地 オールドコンデジ',3],['상하이 빈티지 장난감',0],['винтажные игрушки Шанхай',0],
   ['Walkman in Jing’an',8],['新天地威士忌杯',9],['vintage homeware in Xintiandi',10],
-  ['Japanese stationery near West Nanjing Road',11],['美罗城手提包',12],['flip clocks in Xujiahui',13]]){
+  ['Japanese stationery near West Nanjing Road',11],['美罗城手提包',12],['flip clocks in Xujiahui',13],
+  ['Where can I buy a vintage digital camera in Shanghai?',3],['上海哪里淘日本老玩具',0],['美罗城附近哪里买二手黑胶唱片',6],
+  ['新天地附近有卖夹式耳环吗',1],['上海哪里买二手数码相机',3],['新天地附近的日系文具店',11],['上海中古店',10],
+  ['loose gachapon in Shanghai',0],['West Nanjing Rd Walkman',8],['旧茶杯',2],['신톈디 빈티지 디카',3]]){
   box.value=q;box.dispatchEvent(new win.Event('input'));
   assert.equal(win.document.getElementById(topics[topic].id).hidden,false,q);
  }
@@ -183,6 +190,8 @@ test('the plain-text submission list, localised shop records, homepage and regio
   const dir=code.toLowerCase()+'/';
   const d=new JSDOM(read('dist/'+dir+'index.html')).window.document;
   assert.equal(d.querySelectorAll('.ask').length,4);
+  assert.equal(d.querySelectorAll('.regional article').length,topics.length);
+  for(const t of topics) assert.ok(d.querySelector('a[hreflang=en][href="/en/guides/'+(t.slug||t.id)+'/"]'));
   for(const t of topics.slice(0,4))assert.ok(d.body.textContent.includes(t.zh.ask));
   for(const s of stores)assert.ok(d.getElementById(s.id).textContent.includes(s.address_zh));
   assert.ok(home.querySelector('a[href="/'+dir+'"]'));
@@ -236,5 +245,30 @@ test('all languages can copy the primary street address with an offline selectio
   assert.ok(!copied.includes('吉安路'));
   assert.equal(button.nextElementSibling.textContent,button.dataset.ok);
   win.close();
+ }
+});
+
+test('shopping trips answer distinct questions and lead to the right districts in both languages',()=>{
+ assert.equal(trips.length,4);
+ for(const lang of ['en','zh']) for(const t of trips){
+  const href='/'+lang+'/guides/'+t.slug+'/';
+  const doc=new JSDOM(read('dist'+href+'index.html')).window.document;
+  assert.equal(doc.querySelectorAll('.trip .copy > section').length,3);
+  for(const phrase of t.phrase) assert.ok(doc.querySelector('.trip .ask').textContent.includes(phrase));
+  assert.equal(doc.querySelectorAll('.places .card').length,t.stores.length);
+  for(const id of t.stores){
+   assert.ok(doc.getElementById(id));
+   assert.ok(read('dist/'+lang+'/'+id+'/index.html').includes('href="'+href+'"'));
+  }
+  assert.ok(read('dist/'+lang+'/categories/index.html').includes('href="'+href+'"'));
+  for(const id of t.topics){
+   const topic=topics.find(a=>a.id===id);
+   const target='/'+lang+'/guides/'+(topic.slug||topic.id)+'/';
+   assert.ok(doc.querySelector('a[href="'+target+'"]'));
+   assert.ok(read('dist'+target+'index.html').includes('href="'+href+'"'));
+  }
+  const ld=JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+  assert.equal(ld[0].headline,doc.querySelector('h1').textContent);
+  assert.equal(ld[2].itemListElement.at(-1).item,origin+href);
  }
 });

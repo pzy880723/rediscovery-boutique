@@ -9,6 +9,9 @@ const stores = JSON.parse(read('seo/stores.en.json'));
 const content = JSON.parse(read('seo/content.en.json'));
 const guides = JSON.parse(read('seo/guides.en.json'));
 const topics = JSON.parse(read('seo/shopping.json'));
+const questions = JSON.parse(read('seo/shop-questions.json'));
+const trips = JSON.parse(read('seo/shopping-trips.json'));
+const regional = JSON.parse(read('seo/regional-shopping.json'));
 const { origin } = content;
 const pages = new Map();
 const regions = JSON.parse(read('seo/regions.json'));
@@ -129,23 +132,28 @@ const faqs=`<section class="faq" id="faq"><h2>Frequently asked questions</h2>${c
 const guideLinks = `<section class="faq" id="guides"><h2>Vintage shopping guides for visitors</h2>${guides.map(g=>`<article><h3><a href="/en/guides/${enc(g.id)}/">${enc(g.title)}</a></h3><p>${enc(g.description)}</p></article>`).join('')}</section>`;
 const press = content.press ? `<section class="faq" aria-label="Independent media coverage"><h2>Featured in SmartShanghai</h2><article><h3><a href="${enc(content.press.url)}">${enc(content.press.title)}</a></h3><p>${enc(content.press.summary)}</p><p class="note">${enc(content.press.publication)} · ${enc(content.press.date)}</p></article></section>` : '';
 const topicLinks=(list,lang='en')=>`<div class="quick">${list.map(t=>`<a href="${topicPath(t,lang)}">${enc(t[lang].label)}</a>`).join('')}</div>`;
+const tripPath=(trip,lang) => '/'+lang+'/guides/'+trip.slug+'/';
+const tripLinks=(lang,choices=trips) => choices.length ? `<section class="trip-links">
+ <h2>${lang==='zh'?'逛店前做点功课':'Plan a shopping stop'}</h2>
+ <div class="quick">${choices.map(trip=>`<a href="${tripPath(trip,lang)}">${enc(trip[lang].label)}</a>`).join('')}</div></section>` : '';
 const browseLinks=`<section class="shopping-shortcuts"><h2>What would you like to find?</h2>${topicLinks(topics)}<a class="more" href="/en/categories/">Browse all categories →</a></section>`;
 const homeHtml=`<section class="hero"><div><h1>Japanese Vintage &amp; Thrift Stores in Shanghai</h1><p>${enc(content.intro)}</p><a class="btn" href="#stores">Find a store</a><div class="quick">${stores.map(s=>`<a href="#${s.id}">${enc(s.name_en.replace('BOOMER OFF Vintage (','').replace(/\)$/,''))}</a>`).join('')}</div></div>
-<div class="hero-images" aria-label="A look inside BOOMER OFF">${content.gallery.map((p,i)=>photo(p,i>0)).join('')}</div></section>${browseLinks}
+<div class="hero-images" aria-label="A look inside BOOMER OFF">${content.gallery.map((p,i)=>photo(p,i>0)).join('')}</div></section>${browseLinks}${tripLinks('en')}
 <section class="stores" id="stores"><h2>Find us in Shanghai</h2><div class="grid">${shanghai.map(s=>card(s)).join('')}</div>
 <div class="wenzhou"><h2>Also in Wenzhou</h2>${wenzhou.map(s=>card(s)).join('')}</div></section>${guideLinks}${press}${faqs}`;
 write('en/index.html',render({title:content.title,description:content.description,url:landing,home:true,html:homeHtml,schema:[organization,...stores.map(business),faqSchema]}));
 for(const s of stores){
+ const nearby=trips.filter(trip=>trip.stores.includes(s.id));
  const associated=topics.filter(t=>t.store_ids.includes(s.id));
  const shopping=associated.length?`<section class="shopping-shortcuts"><h2>Explore by category</h2>${topicLinks(associated)}<p>Selection changes. Check with the shop before travelling for a particular item.</p></section>`:'';
- const html=`<section class="detail"><a href="/en/#stores">All stores</a><h1>${enc(s.name_en)}</h1><p>${enc(s.description_en)}</p>${card(s,true)}${shopping}${s.id==='citic-square'?press:''}${guideLinks}</section>`;
+ const html=`<section class="detail"><a href="/en/#stores">All stores</a><h1>${enc(s.name_en)}</h1><p>${enc(s.description_en)}</p>${card(s,true)}${tripLinks('en',nearby)}${shopping}${s.id==='citic-square'?press:''}${guideLinks}</section>`;
  write('en/'+s.id+'/index.html',render({title:pageTitle(s),description:s.description_en,url:storeUrl(s),html,schema:[business(s),organization],og:s.photos[0]?.url,pair:{en:'/en/'+s.id+'/',zh:'/zh/'+s.id+'/'}}));
  const zh=branchesZh[s.id],url=origin+'/zh/'+s.id+'/';
  const city=s.city==='Shanghai'?'上海市':'温州市';
  const store={...business(s),name:s.name_zh,alternateName:s.name_en,url,description:zh.intro,
   address:{'@type':'PostalAddress',addressCountry:'CN',addressLocality:city,addressRegion:s.region==='Zhejiang'?'浙江省':city,streetAddress:s.address_zh.split(city)[1]}};
  const detail=`<section class="detail"><a href="/#stores">全部门店</a><h1>${enc(zh.title)}</h1><p>${enc(zh.intro)}</p>
-    ${card(s,true,true)}<section class="faq"><article><h2>怎么走</h2><p>${enc(zh.route)}</p></article>
+    ${card(s,true,true)}${tripLinks('zh',nearby)}<section class="faq"><article><h2>怎么走</h2><p>${enc(zh.route)}</p></article>
     <article><h2>到店怎么挑</h2><p>${enc(zh.tip)}</p></article></section>
     ${associated.length?`<section class="shopping-shortcuts"><h2>按品类逛这家店</h2>${topicLinks(associated,'zh')}<p>品类来自往期记录，具体款式和库存请到店确认。</p></section>`:''}
     <div class="quick">${stores.filter(t=>t!==s).map(t=>`<a href="/zh/${t.id}/">${enc(t.name_zh)}</a>`).join('')}</div></section>`;
@@ -155,7 +163,7 @@ for(const s of stores){
 for (const g of guides) {
  const related=g.store_ids.map(id=>stores.find(s=>s.id===id));
  if(related.some(s=>!s)) throw new Error('Unknown store in '+g.id);
- const html=`<section class="detail"><a href="/en/#guides">All visitor guides</a><h1>${enc(g.title)}</h1><p>${enc(g.intro)}</p><section class="faq">${g.sections.map(sec=>`<article><h2>${enc(sec.heading)}</h2><p>${enc(sec.body)}</p></article>`).join('')}</section>${g.store_ids.includes('xintiandi-dongtaili')?topicLinks(topics.filter(t=>t.store_ids.includes('xintiandi-dongtaili')).slice(0,4)):''}<section class="places"><h2>Find a store</h2><div class="grid">${related.map(s=>card(s)).join('')}</div></section></section>`;
+ const html=`<section class="detail"><a href="/en/#guides">All visitor guides</a><h1>${enc(g.title)}</h1><p>${enc(g.intro)}</p><section class="faq">${g.sections.map(sec=>`<article><h2>${enc(sec.heading)}</h2><p>${enc(sec.body)}</p></article>`).join('')}</section>${tripLinks('en',trips.filter(trip=>trip.stores.includes(g.store_ids[0])))}${g.store_ids.includes('xintiandi-dongtaili')?topicLinks(topics.filter(t=>t.store_ids.includes('xintiandi-dongtaili')).slice(0,4)):''}<section class="places"><h2>Find a store</h2><div class="grid">${related.map(s=>card(s)).join('')}</div></section></section>`;
  const data={'@type':'Article','@id':guideUrl(g)+'#article',headline:g.title,description:g.description,mainEntityOfPage:guideUrl(g),author:{'@id':organization['@id']},publisher:{'@id':organization['@id']},image:new URL(content.gallery[0].url,origin).href};
  write('en/guides/'+g.id+'/index.html',render({title:g.title+' | BOOMER OFF Vintage',description:g.description,url:guideUrl(g),html,schema:[data,organization]}));
 }
@@ -163,12 +171,12 @@ write('en/visitor.css',read('seo/inbound.css'));
 write('en/directory.js',read('seo/directory.js'));
 write('en/addresses.js',read('seo/addresses.js'));
 const areas={
- 'citic-square':['中信泰富广场','中信泰富','南京西路','靜安','난징시루','静安','CITIC Square','West Nanjing Road','Nanjing West Road',"Jing'an"],
- 'xintiandi-dongtaili':['新天地','东台里','西藏南路','黄浦','老西门','新天地東台里','新天地东台里','東台里','Xintiandi','Xintiandi Dongtaili','Dongtaili','Laoximen','Huangpu','Xizang South Road','South Xizang Road','신천지','Синьтяньди'],
- 'metro-city':['徐家汇','美罗城','徐汇','美羅城','徐家匯','쉬자후이','Xujiahui','Metro City','Xuhui']
+ 'citic-square':['中信泰富广场','中信泰富','南京西路站','静安区','Nanjing Xi Lu','Nanjing Rd West','West Nanjing Rd','Nanjing West Rd','南京西路','靜安','난징시루','静安','CITIC Square','West Nanjing Road','Nanjing West Road',"Jing'an"],
+ 'xintiandi-dongtaili':['新天地','东台里','西藏南路','黄浦区','黄浦','老西门站','老西门','东台路','东台路古玩市场','吉安路','新天地站','Xin Tian Di','Dongtai Road','Xintiandi Station','Laoximen Station','신톈디','新天地東台里','新天地东台里','東台里','Xintiandi','Xintiandi Dongtaili','Dongtaili','Laoximen','Huangpu','Xizang South Road','South Xizang Road','신천지','Синьтяньди'],
+ 'metro-city':['徐家汇','美罗城','徐汇区','徐家汇站','徐汇','Xujiahui Station','美羅城','徐家匯','쉬자후이','Xujiahui','Metro City','Xuhui']
 };
 const directoryIndex = topics.map(t=>({id:t.id,areas:t.store_ids.flatMap(id=>areas[id]),
-  terms:[t.zh.label,t.en.label,...t.browse.flat(),...t.aliases,t.zh.example,t.en.example]}));
+  terms:[t.zh.label,t.en.label,...t.browse.flat(),...t.aliases,t.zh.example,t.en.example,...questions[t.id].flatMap(q=>[q.zh[0],q.en[0]]),...Object.values(regional).flatMap(r=>r.items[t.id]?.[0]||[])]}));
 fs.copyFileSync(path.join(project,'src/assets/logo.png'),path.join(out,'en/logo.png'));
 
 // The two language versions of each guide link to each other and to their directory.
@@ -230,9 +238,31 @@ for (const lang of ['en','zh']) {
    <div class="searchbox"><input type="search" aria-label="${zh?'按品类或商圈搜索':'Search categories or neighbourhoods'}" placeholder="${zh?'搜玩具、CCD、首饰或商圈':'Try toys, CCD, jewellery or Xintiandi'}"><button type="button">${zh?'清空':'Clear'}</button></div>
    <output aria-live="polite"></output></div>
   <script type="application/json" id="category-synonyms">${safeJson(directoryIndex)}</script><script src="/en/directory.js" defer></script>
-  <div role="group" class="quick finder" aria-label="${heading}">${links}</div><div class="directory">${list}</div>`;
+  <div role="group" class="quick finder" aria-label="${heading}">${links}</div><div class="directory">${list}</div>${tripLinks(lang)}`;
  write(catalog(lang).slice(1)+'index.html',render({lang,title:head+' | BOOMER OFF',description:desc,url:hub,html:hubBody,
    schema:[structure,crumbs.json],pair:{en:catalog('en'),zh:catalog('zh')},og:media.toys[0]}));
+ for (const trip of trips) {
+   const a=trip[lang],url=origin+tripPath(trip,lang),trail=crumb(lang,a.label,url);
+   const pic=media[trip.photo], refs=trip.topics.map(id=>topics.find(t=>t.id===id));
+   const relatedShops=trip.stores.map(storeFor);
+   const article=`${trail.html}<article class="shop-detail trip">
+    <div class="lead pictured"><div><h1>${enc(a.title)}</h1><p>${enc(a.lead)}</p>
+    <a class="btn" href="#visit">${zh?'查看地址和地图':'See addresses and maps'}</a></div>
+    <figure>${photo({url:pic[0],alt:pic[zh?2:1]},false)}</figure></div>
+    <div class="story"><div class="copy">
+    ${a.stops.map(([h,body],i)=>`<section><h2><span class="num">0${i+1}</span>${enc(h)}</h2><p>${enc(body)}</p></section>`).join('')}
+    <aside class="ask"><h2>${zh?'到店可以这样问':'Show this in Chinese'}</h2>
+    <p lang="zh-CN">${enc(trip.phrase[0])}</p><p lang="en">${enc(trip.phrase[1])}</p></aside></div>
+    <aside class="examples"><h2>${zh?'按兴趣接着逛':'Browse by interest'}</h2>${topicLinks(refs,lang)}<p class="note">${caveat}</p>
+    <h3>${zh?'直接找店':'Jump to a shop'}</h3>${relatedShops.map(s=>`<a class="shop-stop" href="#${s.id}">${enc(name(s))} →</a>`).join('')}</aside></div>
+    </article><section id="visit" class="places"><h2>${zh?'到店路线':'Getting there'}</h2><div class="grid">${relatedShops.map(s=>card(s,false,zh)).join('')}</div></section>
+    ${tripLinks(lang,trips.filter(other=>trip!==other))}`;
+   const schema={'@type':'Article','@id':url+'#article',headline:a.title,inLanguage:zh?'zh-CN':'en',mainEntityOfPage:url,
+     description:a.summary,author:{'@id':organization['@id']},publisher:{'@id':organization['@id']},image:origin+pic[0],
+     mentions:relatedShops.map(s=>({'@type':'Store','@id':storeUrl(s)+'#store',name:zh?s.name_zh:s.name_en,url:origin+'/'+lang+'/'+s.id+'/'}))};
+   write(tripPath(trip,lang).slice(1)+'index.html',render({lang,title:a.title+' | BOOMER OFF',description:a.summary,url,html:article,
+     schema:[schema,organization,trail.json],pair:{en:tripPath(trip,'en'),zh:tripPath(trip,'zh')},og:pic[0]}));
+ }
  for (const t of topics) {
    const a=t[lang],pic=media[t.photo],url=origin+topicPath(t,lang),trail=crumb(lang,a.label,url);
    const branches=t.store_ids.map(storeFor);
@@ -247,6 +277,7 @@ for (const lang of ['en','zh']) {
      </div>${visual}</div>
      <div class="story"><div class="copy">
        ${a.sections.map(({heading,body})=>`<section><h2>${enc(heading)}</h2><p>${enc(body)}</p></section>`).join('')}
+       ${questions[t.id].map(q=>`<section class="shop-question"><h2>${enc(q[lang][0])}</h2><p>${enc(q[lang][1])}</p></section>`).join('')}
        <aside class="ask"><h2>${zh?'到店可以这样问':'Show this to staff'}</h2><p lang="zh-CN">${enc(t.zh.ask)}</p><p lang="en">${enc(t.en.ask)}</p></aside>
      </div><aside class="examples"><h2>${zh?'逛店线索':'What to look for'}</h2>
        <p>${enc(a.example)}</p><p class="note">${caveat}</p>
@@ -254,6 +285,7 @@ for (const lang of ['en','zh']) {
        ${t.photo==='toys'?`<a class="more" href="${enc(content.press.url)}">${zh?'阅读 SmartShanghai 玩具探店报道':'Read the SmartShanghai toy shop feature'} →</a>`:''}
      </aside></div></article>
      <section id="visit" class="places"><h2>${zh?'门店地址':'Where to browse'}</h2><div class="grid">${branches.map(s=>card(s,false,zh)).join('')}</div></section>
+     ${tripLinks(lang,trips.filter(trip=>trip.topics.includes(t.id)))}
      <section class="shopping-shortcuts"><h2>${zh?'接着逛':'Explore next'}</h2><div class="quick">${related}<a href="${catalog(lang)}">${zh?'全部品类':'All categories'} →</a></div></section>`;
    const schema={'@type':'Article','@id':url+'#article',headline:a.title,inLanguage:zh?'zh-CN':'en',mainEntityOfPage:url,
      description:a.summary,author:{'@id':organization['@id']},publisher:{'@id':organization['@id']},
@@ -273,6 +305,13 @@ for(const [lang,t] of Object.entries(regions)){
      <aside class="ask"><p>${enc(question)}</p><p lang="zh-CN">${enc(topic.zh.ask)}</p></aside>
      <a class="more" href="${topicPath(topic,'en')}" hreflang="en">${enc(t.english)} →</a></article>`;
  }).join('');
+ const other=regional[lang];
+ const rest=Object.entries(other.items).map(([id,[title,description]])=>{
+   const topic=topics.find(a=>a.id===id);
+   const shops=topic.store_ids.map(key=>`<a href="#${key}">${enc(t.shops[key][0])}</a>`).join('');
+   return `<article class="entry" id="${id}"><h3>${enc(title)}</h3><p>${enc(description)}</p>
+     <div class="quick">${shops}</div><a class="more" href="${topicPath(topic,'en')}" hreflang="en">${enc(t.english)} →</a></article>`;
+ }).join('');
  const locations=Object.entries(t.shops).map(([id,[name,route]])=>{
    const s=storeFor(id);
    return `<article class="card" id="${s.id}"><h3>${enc(name)}</h3><p>${enc(route)}</p><address lang="zh-CN" data-street>${enc(s.address_zh)}</address>${copyAddress(s,lang)}
@@ -281,13 +320,15 @@ for(const [lang,t] of Object.entries(regions)){
  }).join('');
  const html=`<div class="guide-intro"><h1>${enc(t.heading)}</h1><p>${enc(t.intro)}</p><a class="btn" href="#stores">${enc(t.stores)}</a></div>
   <section class="regional"><h2>${enc(t.browse)}</h2><p>${enc(t.note)}</p><div class="directory">${items}</div></section>
-  <section class="places" id="stores"><h2>${enc(t.stores)}</h2><div class="directory">${locations}</div></section>`;
+  <section class="places" id="stores"><h2>${enc(t.stores)}</h2><div class="directory">${locations}</div></section>
+  <section class="regional more-topics"><h2>${enc(other.heading)}</h2><p>${enc(other.lead)}</p><div class="directory">${rest}</div></section>`;
  write(homePaths[lang].slice(1)+'index.html',render({lang,home:true,title:t.title,description:t.intro,url,html,og:media.toys[0],
    schema:[{'@type':'WebPage',name:t.heading,description:t.intro,url,inLanguage:lang,publisher:{'@id':organization['@id']},about:stores.map(s=>({'@id':storeUrl(s)+'#store'}))},organization,...stores.map(business)]}));
 }
 // Give visitors who cannot load the SPA the same category and branch destinations.
 const fallback=`<main class="mx-auto max-w-5xl p-8"><h1 class="text-3xl font-bold">BOOMER OFF 上海与温州中古杂货店</h1>
  <p class="my-4"><a href="/zh/categories/">按品类找店</a></p>${topicLinks(topics,'zh').replace('class="quick"','class="flex flex-wrap gap-4"')}
+ ${tripLinks('zh')}
  <h2 id="stores" class="my-4 text-xl">门店地址</h2>${stores.map(s=>`<p class="mb-4"><a class="underline" href="/zh/${s.id}/">${enc(s.name_zh)}</a> · ${enc(s.address_zh)}</p>`).join('')}
  <div class="flex flex-wrap gap-4"><a href="/en/">English</a>${Object.entries(regions).map(([code,t])=>`<a href="${homePaths[code]}" lang="${code}">${t.label}</a>`).join('')}</div></main>`;
 const shell=read('dist/index.html');

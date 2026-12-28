@@ -42,3 +42,14 @@ h1,.card h2,.card h3{text-wrap:balance}
 .entry#clocks img{object-position:center 8%}.lead img[src$="store-4.jpeg"]{object-position:center 12%}
 .entry#glass img,.lead img[src$="store-7.jpeg"]{object-position:center 76%}
 @media(max-width:395px){.hero h1,.lead h1,.detail h1,.guide-intro h1{font-size:32px;overflow-wrap:anywhere}.card{min-width:0}.locale{gap:10px}}
+.trip-links{border-top:1px solid var(--line);padding:24px 0 32px}
+.trip-links h2{font-size:22px;margin:0}
+.trip-links .quick{gap:8px 14px;margin-top:12px}
+.trip-links a{font-weight:600}
+.trip .examples h3{margin:24px 0 10px;font-size:18px}
+.trip .num{color:#aa1018;display:block;font-size:14px;letter-spacing:.08em;margin-bottom:6px}
+.trip .shop-stop{display:block;padding:9px 0;border-top:1px solid var(--line);text-underline-offset:3px}
+.shop-question{border-top:1px solid var(--line);padding-top:22px}
+.shop-question h2{font-size:clamp(20px,2.2vw,25px);line-height:1.3}
+.more-topics .quick{gap:4px 14px;margin-top:8px}
+.more-topics .more{margin-top:12px}
