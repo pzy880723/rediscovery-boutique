@@ -13,21 +13,22 @@
     .replace(/^(?:中古|复古|二手|vintage|used|secondhand|retro)(?=.{2})/u,'');
   const normaliseQuery = text => {
     const raw = fold(text.normalize('NFKC')
-      .replace(/\b(?:where (?:can i (?:buy|find)|to (?:buy|find))|near(?: me)?|in|around|at|shanghai)\b/gi,' '))
-      .replace(/(?:^wheretobuy|上海市?|附近|哪里有|哪里买|在哪买|哪里能买到|哪裡有|哪裡買|상하이|шанхай|[?？])/gu,'');
+      .replace(/\b(?:where (?:can (?:i|we) (?:buy|find|shop for|get|browse|look for)|to (?:buy|find|shop for|get|browse))|near(?: me)?|in|around|at|for sale|shanghai)\b/gi,' ').replace(/(^|\s)an?\s+/gi,' '))
+      .replace(/(?:^wheretobuy|上海市?|附近|周边哪里|哪里可以买到|哪里可以找|哪里可以淘|哪里可以买|哪里能买到|哪里能买|哪里买|哪里有卖|哪有卖|哪里淘|哪里找|哪里有|在哪买|在哪里买|怎么买|怎么选|推荐|哪家好|哪裡有|哪裡買|상하이|шанха[йе]|[?？])/gu,'');
     const area = places.find(place => raw.includes(fold(place)));
-    return {area, category: area ? raw.replace(fold(area), '') : raw};
+    const category = area ? raw.replace(fold(area), '') : raw;
+    return {area, category: category.replace(/^(?:的|有沒有|有没有|想买|想找|有卖)/u,'').replace(/吗$/u,'')};
   };
   const entries = index.map(({id, terms, areas}) => {
     const card = document.getElementById(id);
     const anchor = document.querySelector('.finder a[href="#' + id + '"]');
-    return {card, anchor, areas, lookup: terms.map(fold)};
+    return {card, anchor, areas, lookup: terms.flatMap(x=>[fold(x),normaliseQuery(x).category]).filter(Boolean)};
   });
   const update = () => {
     const {area, category} = normaliseQuery(input.value);
     const term = product(category);
     const matches = entries.map(({areas,lookup}) => (!area || areas.includes(area)) &&
-      (!term || lookup.some(value => value.includes(category) || value.includes(term) ||
+      ((!term && (!category || ['shop','store','shops','stores','店','商店'].includes(category))) || lookup.some(value => value.includes(category) || (term && value.includes(term)) ||
         (term.length > 4 && term.endsWith('s') && value.includes(term.slice(0,-1))))));
     const count = matches.filter(Boolean).length;
     entries.forEach(({card,anchor},i) => {

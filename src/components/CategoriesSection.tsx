@@ -57,6 +57,12 @@ const CategoriesSection = () => {
             <a className="underline underline-offset-4" href="/zh/guides/ccd-digicams-shanghai/">CCD 相机</a>
             <a className="font-semibold text-primary" href="/zh/categories/">全部品类 →</a>
           </div>
+          <div className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-3 text-sm">
+            <a className="underline underline-offset-4" href="/zh/guides/shanghai-souvenirs-xintiandi/">新天地买伴手礼</a>
+            <a className="underline underline-offset-4" href="/zh/guides/shanghai-thrift-shopping/">上海三家店怎么选</a>
+            <a className="underline underline-offset-4" href="/zh/guides/loose-gachapon-shanghai/">扭蛋散货补款</a>
+            <a className="underline underline-offset-4" href="/zh/guides/vintage-cup-saucer-sets-shanghai/">配一套中古杯碟</a>
+          </div>
         </motion.div>
       </div>
 
