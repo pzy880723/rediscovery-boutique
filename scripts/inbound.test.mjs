@@ -13,7 +13,7 @@ const regions=JSON.parse(read('seo/regions.json'));
 pages.push(...Object.keys(regions).map(code=>code.toLowerCase()+'/index.html'),...stores.map(s=>'zh/'+s.id+'/index.html'));
 const topics=JSON.parse(read('seo/shopping.json'));
 for (const lang of ['en','zh']) {
- pages.push(lang+'/categories/index.html',...topics.filter(t=>t[lang].title).map(t=>lang+'/guides/'+t.id+'/index.html'));
+ pages.push(lang+'/categories/index.html',...topics.filter(t=>t[lang].title).map(t=>lang+'/guides/'+(t.slug||t.id)+'/index.html'));
 }
 test('all visitor pages are static, accessible and uniquely canonical',()=>{
  for(const file of pages){
@@ -103,18 +103,19 @@ test('all directory anchors, store links and bilingual alternatives resolve to t
   }
  }
 });
-test('14 topics, two browse directories, 8 paired guides, relevant Shanghai stores only',()=>{
+test('14 topics, two browse directories, 14 paired guides, relevant Shanghai stores only',()=>{
  assert.equal(topics.length,14);
- assert.equal(topics.filter(t=>t.en.title).length,8);
- assert.equal(pages.length,33);
+ assert.ok(topics.every(t=>t.en.title && t.zh.title));
+ assert.equal(pages.length,45);
  for(const lang of ['en','zh']){
   const hub=new JSDOM(read('dist/'+lang+'/categories/index.html')).window.document;
   assert.equal(hub.querySelectorAll('article.entry').length,topics.length);
   for(const t of topics){
    const entry=hub.getElementById(t.id);
    assert.ok(entry.textContent.includes(t[lang].label));
-   if(!t[lang].title)continue;
-   const dest='/'+lang+'/guides/'+t.id+'/';
+   assert.ok(t[lang].sections.length>=3);
+   assert.equal(entry.querySelectorAll('.quick a').length,t.store_ids.length);
+   const dest='/'+lang+'/guides/'+(t.slug||t.id)+'/';
    assert.ok(entry.querySelector('a[href="'+dest+'"]'));
    const doc=new JSDOM(read('dist'+dest+'index.html')).window.document;
    const data=JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
@@ -142,13 +143,21 @@ test('bilingual in-page search understands broad terms, fine categories, spellin
  const win=new JSDOM(html,{runScripts:'outside-only'}).window;
  win.eval(read('dist/en/directory.js'));
  const box=win.document.querySelector('#category-filter input');
- for(const [q,topic] of [['上海玩具店',0],['中古玩具店',0],['toy stores in Shanghai',0],['sofubi',0],['新天地中古首饰店',1],['vintage jewellery shop near Xintiandi',1],['jewelry store',1],['中古瓷器店',2],['Wedgwood',2],['CCD相机店',3],['上海徐家汇滑盖卡片机',3],['Sony Cyber-shot',3],['digicam shop Shanghai',3],['Hello Kitty plush',4],['卡通挂钟',13],['wheretobuyvinylrecords',6]]){
+ for(const [q,topic] of [['上海玩具店',0],['中古玩具店',0],['toy stores in Shanghai',0],['sofubi',0],['新天地中古首饰店',1],['vintage jewellery shop near Xintiandi',1],['jewelry store',1],['中古瓷器店',2],['Wedgwood',2],['CCD相机店',3],['上海徐家汇滑盖卡片机',3],['Sony Cyber-shot',3],['digicam shop Shanghai',3],['Hello Kitty plush',4],['卡通挂钟',13],['wheretobuyvinylrecords',6],
+  ['where can I find clip-on earrings near Xintiandi?',1],['上海新天地东台里中古胸针店',1],
+  ['中古首飾店',1],['新天地 オールドコンデジ',3],['상하이 빈티지 장난감',0],['винтажные игрушки Шанхай',0],
+  ['Walkman in Jing’an',8],['新天地威士忌杯',9],['vintage homeware in Xintiandi',10],
+  ['Japanese stationery near West Nanjing Road',11],['美罗城手提包',12],['flip clocks in Xujiahui',13]]){
   box.value=q;box.dispatchEvent(new win.Event('input'));
   assert.equal(win.document.getElementById(topics[topic].id).hidden,false,q);
  }
  for(const t of topics)for(const alias of t.aliases){
   box.value=alias;box.dispatchEvent(new win.Event('input'));
   assert.equal(win.document.getElementById(t.id).hidden,false,alias);
+ }
+ for(const q of ['clip-on earrings in Xujiahui','美罗城中古文具店']){
+  box.value=q;box.dispatchEvent(new win.Event('input'));
+  assert.equal(win.document.querySelectorAll('.entry:not([hidden])').length,0,q);
  }
  box.value='no-such-category';box.dispatchEvent(new win.Event('input'));
  assert.equal(win.document.querySelectorAll('.entry:not([hidden])').length,0);
@@ -204,4 +213,28 @@ test('IndexNow blocks stale deployments and wrong proof, is read-only by default
  assert.equal(posts,0);
  assert.equal((await notify({submit:true,request})).status,202);
  assert.equal(posts,1);
+});
+
+
+test('all languages can copy the primary street address with an offline selection fallback',async()=>{
+ for (const lang of ['zh/xintiandi-dongtaili','en',...Object.keys(regions).map(key=>key.toLowerCase())]) {
+  const win=new JSDOM(read('dist/'+lang+'/index.html'),{runScripts:'outside-only'}).window;
+  const doc=win.document;
+  const s=stores.find(x=>x.id==='xintiandi-dongtaili');
+  const button=doc.querySelector('#'+s.id+' .copy-address');
+  assert.equal(button.hidden,true);
+  assert.ok(doc.querySelector('script[src="/en/addresses.js"]'));
+  win.eval(read('dist/en/addresses.js'));
+  assert.equal(button.hidden,false);
+  button.click();
+  assert.equal(win.getSelection().toString(),s.address_zh);
+  let copied='';
+  Object.defineProperty(win.navigator,'clipboard',{value:{writeText:async str=>{copied=str;}}});
+  button.click();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(copied,s.address_zh);
+  assert.ok(!copied.includes('吉安路'));
+  assert.equal(button.nextElementSibling.textContent,button.dataset.ok);
+  win.close();
+ }
 });

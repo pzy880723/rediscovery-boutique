@@ -11,10 +11,10 @@ type Store = {
 };
 
 const storePages = [
-  { match: /中信泰富/, slug: "citic-square" },
-  { match: /新天地|东台里/, slug: "xintiandi-dongtaili" },
-  { match: /美罗城/, slug: "metro-city" },
-  { match: /朔门/, slug: "shuomen-wenzhou" },
+  { match: /中信泰富/, slug: "citic-square", label: "上海 · 中信泰富店" },
+  { match: /新天地|东台里/, slug: "xintiandi-dongtaili", label: "上海 · 新天地东台里店" },
+  { match: /美罗城/, slug: "metro-city", label: "上海 · 美罗城店" },
+  { match: /朔门/, slug: "shuomen-wenzhou", label: "温州 · 朔门古港店" },
 ];
 
 function StoreGuide({store}: {store: Store}) {
@@ -27,7 +27,7 @@ function StoreGuide({store}: {store: Store}) {
 }
 
 const StoresSection = () => {
-  const [stores, setStores] = useState<Store[]>([]);
+  const [stores, setStores] = useState<Store[] | null>(null);
 
   useEffect(() => {
     supabase
@@ -59,7 +59,14 @@ const StoresSection = () => {
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {stores.map((store, i) => (
+          {/* Keep the static directions reachable while the catalogue is loading or offline. */}
+          {stores === null && storePages.map(({slug, label}) => (
+            <a key={slug} className="rounded-xl border border-border bg-card p-6 font-semibold" href={`/zh/${slug}/`}>
+              {label}
+              <span className="mt-2 block text-sm text-primary">查看地址和到店路线 →</span>
+            </a>
+          ))}
+          {stores?.map((store, i) => (
             <motion.div
               key={store.id}
               initial={{ opacity: 0, y: 30 }}

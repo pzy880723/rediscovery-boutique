@@ -36,3 +36,9 @@ html[lang="zh-CN"] h1,html[lang="zh-CN"] h2{line-height:1.32;letter-spacing:0}ht
 :lang(ru),.regional h3{overflow-wrap:anywhere}html[lang="ko"] main{word-break:keep-all;overflow-wrap:anywhere}
 :is(html[lang="ko"],html[lang="ja"],html[lang="zh-Hant"]) h1{letter-spacing:-.015em;line-height:1.27}
 h1,.card h2,.card h3{text-wrap:balance}
+.copy-address{align-self:flex-start;background:#fff;color:#a60b16;border:1px solid #dfbac0;padding:9px 12px;border-radius:4px;font:inherit;font-weight:650;font-size:14px;min-height:44px;cursor:pointer}
+.copy-address:hover{background:#fff5f6}.copy-address:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.card [role=status]:empty{display:none}.card [data-street]{user-select:all;-webkit-user-select:all}
+.entry#clocks img{object-position:center 8%}.lead img[src$="store-4.jpeg"]{object-position:center 12%}
+.entry#glass img,.lead img[src$="store-7.jpeg"]{object-position:center 76%}
+@media(max-width:395px){.hero h1,.lead h1,.detail h1,.guide-intro h1{font-size:32px;overflow-wrap:anywhere}.card{min-width:0}.locale{gap:10px}}

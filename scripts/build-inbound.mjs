@@ -16,10 +16,12 @@ const branchesZh = JSON.parse(read('seo/branches.zh.json'));
 const homePaths = {en:'/en/',zh:'/',...Object.fromEntries(Object.keys(regions).map(code=>[code,'/'+code.toLowerCase()+'/']))};
 const alternatives = pair => pair ? Object.entries({...Object.fromEntries(Object.entries(pair).map(([key,url])=>[key==='zh'?'zh-CN':key,url])),'x-default':pair.zh==='/'?'/':pair.en}) : [];
 const catalog = lang => '/' + lang + '/categories/';
-const topicPath = (topic,lang) => topic.en.title
-  ? '/' + lang + '/guides/' + topic.id + '/'
-  : catalog(lang) + '#' + topic.id;
+// Keep old directory fragments stable even when a new guide has a longer slug.
+const topicPath = (topic,lang) => '/' + lang + '/guides/' + (topic.slug || topic.id) + '/';
 const media = {
+  clocks:['/gallery/store-4.jpeg','Wall clocks above the shelves at BOOMER OFF','陈列架上方的复古挂钟'],
+  glass:['/gallery/store-7.jpeg','Cut glass tumblers and porcelain on display','玻璃杯与瓷器陈列'],
+  audio:['/gallery/store-1.jpeg','Record sleeves and vintage stereo equipment','唱片封套和复古音响'],
   toys:['/en-media/store-9.webp','Retro figures on display','复古人偶陈列'],
   jewelry:['/gallery/store-8.jpeg','Vintage jewellery display','中古首饰陈列'],
   ceramics:['/en-media/store-3.webp','Shelves of cups and saucers','杯碟陈列'],
@@ -46,7 +48,7 @@ const mapLinks = s => [
 const photo = (p, lazy=true) => `<img src="${enc(p.url)}" alt="${enc(p.alt)}" ${lazy?'loading="lazy"':''} decoding="async">`;
 const organization = {'@type':'Organization','@id':origin+'/#organization',name:'BOOMER OFF Vintage',url:origin+'/',logo:origin+'/en/logo.png'};
 const business = s => ({
-  '@type':'Store','@id':storeUrl(s)+'#store',name:s.name_en,description:s.description_en,url:storeUrl(s),
+  '@type':'Store','@id':storeUrl(s)+'#store',name:s.name_en,description:s.description_en,url:storeUrl(s),alternateName:s.name_zh,
   parentOrganization:{'@id':organization['@id']},
   address:{'@type':'PostalAddress',streetAddress:s.street,addressLocality:s.city,addressRegion:s.region,addressCountry:'CN'},
   ...(s.geo?{geo:{'@type':'GeoCoordinates',latitude:s.geo.latitude,longitude:s.geo.longitude}}:{}),
@@ -57,7 +59,13 @@ const business = s => ({
   ...(s.map_url?.apple||s.map_url?.google||s.map_url?.amap?{hasMap:Object.values(s.map_url).filter(Boolean)}:{})
 });
 const faqSchema = {'@type':'FAQPage',mainEntity:content.faq.map(f=>({'@type':'Question',name:f.question,acceptedAnswer:{'@type':'Answer',text:f.answer}}))};
-const pageTitle = s => s ? `${s.name_en} | Japanese Vintage Shop in ${s.city}` : content.title;
+const storeHeadlines = {
+ 'citic-square':'Vintage Toys and Ceramics on Nanjing West Road, Shanghai',
+ 'xintiandi-dongtaili':'Xintiandi Vintage Shop in Shanghai | Toys, Jewellery & Ceramics',
+ 'metro-city':'Vinyl Records and Retro Toys in Xujiahui, Shanghai',
+ 'shuomen-wenzhou':'Vintage Shopping in Shuomen, Wenzhou'
+};
+const pageTitle = s => storeHeadlines[s.id] + ' | BOOMER OFF';
 const footer = `<footer><div><span>BOOMER OFF Vintage · Everyday treasures</span><a href="/" lang="zh-CN">中文官网</a></div></footer>`;
 const render = ({title,description,url,html,schema,home=false,og,lang='en',pair}) => {
  const zh=lang==='zh';
@@ -81,6 +89,7 @@ ${alts.map(([code,href])=>`<link rel="alternate" hreflang="${code}" href="${orig
 <meta property="og:title" content="${enc(title)}"><meta property="og:description" content="${enc(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${enc(new URL(og||content.gallery[0].url,origin).href)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${enc(title)}"><meta name="twitter:description" content="${enc(description)}"><meta name="twitter:image" content="${enc(new URL(og||content.gallery[0].url,origin).href)}">
 <link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/en/visitor.css">
+<script src="/en/addresses.js" defer></script>
 <script type="application/ld+json">${safeJson({'@context':'https://schema.org','@graph':schema})}</script>
 </head><body>${regionalNav || `<a class="skip" href="#main">${zh?'跳至正文':'Skip to content'}</a>
 <header><nav aria-label="${zh?'主导航':'Main navigation'}">
@@ -89,14 +98,21 @@ ${alts.map(([code,href])=>`<link rel="alternate" hreflang="${code}" href="${orig
 <a href="${toggle}" lang="${zh?'en':'zh-CN'}">${zh?'English':'中文'}</a></div></nav></header>`}
 <main id="main">${home&&!local?`<div class="quick language-bar">${languages}</div>`:''}${html}</main>${local?`<footer><div><span>BOOMER OFF Vintage</span><a href="#stores">${enc(local.stores)}</a></div></footer>`:zh?'<footer><div><a href="/">BOOMER OFF 中文官网</a><a href="/zh/categories/">逛全部品类</a></div></footer>':footer}</body></html>`;
 };
+const copyAddress = (s,lang) => {
+ const label={en:'Copy Chinese address',zh:'复制中文地址',ja:'中国語の住所をコピー',ko:'중국어 주소 복사',ru:'Скопировать адрес на китайском','zh-Hant':'複製中文地址'}[lang];
+ const copied={en:'Copied',zh:'已复制',ja:'コピーしました',ko:'복사 완료',ru:'Скопировано','zh-Hant':'已複製'}[lang];
+ const hint={en:'Select the highlighted text to copy',zh:'请复制选中的地址',ja:'選択した住所をコピーしてください',ko:'선택한 주소를 복사하세요',ru:'Скопируйте выделенный адрес','zh-Hant':'請複製選取的地址'}[lang];
+ return `<button hidden type="button" class="copy-address" data-copy="${enc(s.address_zh)}" data-ok="${copied}" data-select="${hint}">${label}</button><span role="status" class="note" aria-live="polite"></span>`;
+};
 const card = (s,detail=false,zh=false) => {
   const photos=s.photos.length ? `<div class="store-photos">${s.photos.map(p=>photo(p)).join('')}</div>` : '';
   const title=zh?enc(s.name_zh):detail?'Visit this store':`<a href="/en/${s.id}/">${enc(s.name_en)}</a>`;
   const maps=mapLinks(s).map(([provider,url])=>`<a class="btn ${provider==='Apple Maps'?'':'secondary'}" href="${enc(url)}" target="_blank" rel="noopener noreferrer">${enc(provider)}</a>`).join('');
   return `<article class="card" id="${s.id}"><h${detail?'2':'3'}>${title}</h${detail?'2':'3'}>${photos}
     ${detail||zh?'':`<p>${enc(s.description_en)}</p>`}
-    <address>${enc(zh?s.address_zh:s.address_en)}</address>
-    <div class="zh" lang="${zh?'en':'zh-CN'}">${enc(zh?s.address_en:s.address_zh)}${s.alternate_entrance_zh?`<div lang="zh-CN">${enc(s.alternate_entrance_zh)}</div>`:''}</div>
+    <address${zh?' data-street lang="zh-CN"':''}>${enc(zh?s.address_zh:s.address_en)}</address>
+    <div class="zh" lang="${zh?'en':'zh-CN'}"><span${zh?'':' data-street'}>${enc(zh?s.address_en:s.address_zh)}</span>${s.alternate_entrance_zh?`<div lang="zh-CN">${enc(s.alternate_entrance_zh)}</div>`:''}</div>
+    ${copyAddress(s,zh?'zh':'en')}
     ${!zh&&s.alternate_entrance_en?`<p>${enc(s.alternate_entrance_en)}</p>`:''}
     ${!zh&&s.metro_en?`<p>${enc(s.metro_en)}</p>`:''}
     ${s.opening_hours?.length?`<p>Opening hours: ${s.opening_hours.map(h=>enc([].concat(h.dayOfWeek).join(', ')+' '+h.opens+'–'+h.closes)).join('; ')}</p>`:''}
@@ -113,7 +129,7 @@ const faqs=`<section class="faq" id="faq"><h2>Frequently asked questions</h2>${c
 const guideLinks = `<section class="faq" id="guides"><h2>Vintage shopping guides for visitors</h2>${guides.map(g=>`<article><h3><a href="/en/guides/${enc(g.id)}/">${enc(g.title)}</a></h3><p>${enc(g.description)}</p></article>`).join('')}</section>`;
 const press = content.press ? `<section class="faq" aria-label="Independent media coverage"><h2>Featured in SmartShanghai</h2><article><h3><a href="${enc(content.press.url)}">${enc(content.press.title)}</a></h3><p>${enc(content.press.summary)}</p><p class="note">${enc(content.press.publication)} · ${enc(content.press.date)}</p></article></section>` : '';
 const topicLinks=(list,lang='en')=>`<div class="quick">${list.map(t=>`<a href="${topicPath(t,lang)}">${enc(t[lang].label)}</a>`).join('')}</div>`;
-const browseLinks=`<section class="shopping-shortcuts"><h2>What would you like to find?</h2>${topicLinks(topics.filter(t=>t.en.title))}<a class="more" href="/en/categories/">Browse all categories →</a></section>`;
+const browseLinks=`<section class="shopping-shortcuts"><h2>What would you like to find?</h2>${topicLinks(topics)}<a class="more" href="/en/categories/">Browse all categories →</a></section>`;
 const homeHtml=`<section class="hero"><div><h1>Japanese Vintage &amp; Thrift Stores in Shanghai</h1><p>${enc(content.intro)}</p><a class="btn" href="#stores">Find a store</a><div class="quick">${stores.map(s=>`<a href="#${s.id}">${enc(s.name_en.replace('BOOMER OFF Vintage (','').replace(/\)$/,''))}</a>`).join('')}</div></div>
 <div class="hero-images" aria-label="A look inside BOOMER OFF">${content.gallery.map((p,i)=>photo(p,i>0)).join('')}</div></section>${browseLinks}
 <section class="stores" id="stores"><h2>Find us in Shanghai</h2><div class="grid">${shanghai.map(s=>card(s)).join('')}</div>
@@ -145,16 +161,17 @@ for (const g of guides) {
 }
 write('en/visitor.css',read('seo/inbound.css'));
 write('en/directory.js',read('seo/directory.js'));
+write('en/addresses.js',read('seo/addresses.js'));
 const areas={
- 'citic-square':['中信泰富','南京西路','静安','CITIC Square','West Nanjing Road','Nanjing West Road',"Jing'an"],
- 'xintiandi-dongtaili':['新天地','东台里','西藏南路','黄浦','Xintiandi','Dongtaili','Huangpu'],
- 'metro-city':['徐家汇','美罗城','徐汇','Xujiahui','Metro City','Xuhui']
+ 'citic-square':['中信泰富广场','中信泰富','南京西路','靜安','난징시루','静安','CITIC Square','West Nanjing Road','Nanjing West Road',"Jing'an"],
+ 'xintiandi-dongtaili':['新天地','东台里','西藏南路','黄浦','老西门','新天地東台里','新天地东台里','東台里','Xintiandi','Xintiandi Dongtaili','Dongtaili','Laoximen','Huangpu','Xizang South Road','South Xizang Road','신천지','Синьтяньди'],
+ 'metro-city':['徐家汇','美罗城','徐汇','美羅城','徐家匯','쉬자후이','Xujiahui','Metro City','Xuhui']
 };
 const directoryIndex = topics.map(t=>({id:t.id,areas:t.store_ids.flatMap(id=>areas[id]),
   terms:[t.zh.label,t.en.label,...t.browse.flat(),...t.aliases,t.zh.example,t.en.example]}));
 fs.copyFileSync(path.join(project,'src/assets/logo.png'),path.join(out,'en/logo.png'));
 
-// Each query family has one bilingual destination. Smaller topics are sections of the directory.
+// The two language versions of each guide link to each other and to their directory.
 const crumb = (lang, label, url) => {
  const zh = lang === 'zh';
  const trail = [[zh?'首页':'Home',zh?origin+'/':landing],[zh?'品类指南':'Shopping guide',origin+catalog(lang)]];
@@ -179,7 +196,13 @@ const relatedTopics = {
  'vintage-plush-toys-shanghai':['character-goods-shanghai','retro-toys-collectibles-shanghai','accessories'],
  'character-goods-shanghai':['vintage-plush-toys-shanghai','paper','japanese-vintage-ceramics-shanghai'],
  'vinyl-record-shopping-shanghai':['audio','paper','retro-game-shopping-shanghai'],
- 'retro-game-shopping-shanghai':['retro-toys-collectibles-shanghai','audio','ccd-digicams-shanghai']
+ 'retro-game-shopping-shanghai':['retro-toys-collectibles-shanghai','audio','ccd-digicams-shanghai'],
+ audio:['vinyl-record-shopping-shanghai','ccd-digicams-shanghai','retro-game-shopping-shanghai'],
+ glass:['japanese-vintage-ceramics-shanghai','home','character-goods-shanghai'],
+ home:['glass','vintage-jewelry-shanghai','clocks'],
+ paper:['character-goods-shanghai','home','accessories'],
+ accessories:['vintage-jewelry-shanghai','clocks','paper'],
+ clocks:['home','audio','vintage-jewelry-shanghai']
 };
 for (const lang of ['en','zh']) {
  const zh=lang==='zh';
@@ -191,12 +214,11 @@ for (const lang of ['en','zh']) {
  const desc=zh?'从玩具模型、手办、首饰、瓷器、CCD 相机到黑胶，按兴趣查找上海 BOOMER OFF 门店与商场楼层。':'Explore Shanghai by what you want to find, from vintage toys, jewellery, porcelain and CCD cameras to vinyl, games and everyday objects.';
  const list=topics.map((t,i)=>{
   const a=t[lang], pic=media[t.photo];
-  const sample = t.en.title ? '' : `<p>${enc(a.example)}</p>`;
-  const action=t.en.title ? `<a class="more" href="${topicPath(t,lang)}">${zh?'逛店指南和地址':'See guide and addresses'} →</a>` :
-    `<div class="quick">${t.store_ids.map(storeFor).map(s=>`<a href="/${lang}/${s.id}/">${enc(name(s))} · ${enc(zh?s.address_zh.slice(s.address_zh.indexOf('号')+1):s.street.split(',')[0])}</a>`).join('')}</div>`;
+  const action=`<a class="more" href="${topicPath(t,lang)}">${zh?'逛店指南和地址':'See guide and addresses'} →</a>`;
+  const stops=t.store_ids.map(storeFor).map(s=>`<a href="/${lang}/${s.id}/">${enc(name(s))}</a>`).join('');
   return `<article id="${t.id}" class="entry">${pic?photo({url:pic[0],alt:pic[zh?2:1]},i>1):''}
-    <div><h2>${t.en.title?`<a href="${topicPath(t,lang)}">${enc(a.label)}</a>`:enc(a.label)}</h2>
-    <p>${enc(a.summary)}</p>${sample}<p class="terms">${words(t)}</p>${action}</div></article>`;
+    <div><h2><a href="${topicPath(t,lang)}">${enc(a.label)}</a></h2>
+    <p>${enc(a.summary)}</p><p class="terms">${words(t)}</p><div class="quick">${stops}</div>${action}</div></article>`;
  }).join('');
  const crumbs=crumb(lang);
  const heading=zh?'按品类找店':'Browse by category';
@@ -211,7 +233,7 @@ for (const lang of ['en','zh']) {
   <div role="group" class="quick finder" aria-label="${heading}">${links}</div><div class="directory">${list}</div>`;
  write(catalog(lang).slice(1)+'index.html',render({lang,title:head+' | BOOMER OFF',description:desc,url:hub,html:hubBody,
    schema:[structure,crumbs.json],pair:{en:catalog('en'),zh:catalog('zh')},og:media.toys[0]}));
- for (const t of topics.filter(t=>t.en.title)) {
+ for (const t of topics) {
    const a=t[lang],pic=media[t.photo],url=origin+topicPath(t,lang),trail=crumb(lang,a.label,url);
    const branches=t.store_ids.map(storeFor);
    const others=relatedTopics[t.id].map(id=>topics.find(x=>x.id===id));
@@ -228,7 +250,7 @@ for (const lang of ['en','zh']) {
        <aside class="ask"><h2>${zh?'到店可以这样问':'Show this to staff'}</h2><p lang="zh-CN">${enc(t.zh.ask)}</p><p lang="en">${enc(t.en.ask)}</p></aside>
      </div><aside class="examples"><h2>${zh?'逛店线索':'What to look for'}</h2>
        <p>${enc(a.example)}</p><p class="note">${caveat}</p>
-       ${t.id==='vintage-jewelry-shanghai'?'':`<dl>${t.browse.map(([c,e])=>`<div><dt lang="zh-CN">${enc(c)}</dt><dd lang="en">${enc(e)}</dd></div>`).join('')}</dl>`}
+       <dl>${t.browse.map(([c,e])=>`<div><dt lang="zh-CN">${enc(c)}</dt><dd lang="en">${enc(e)}</dd></div>`).join('')}</dl>
        ${t.photo==='toys'?`<a class="more" href="${enc(content.press.url)}">${zh?'阅读 SmartShanghai 玩具探店报道':'Read the SmartShanghai toy shop feature'} →</a>`:''}
      </aside></div></article>
      <section id="visit" class="places"><h2>${zh?'门店地址':'Where to browse'}</h2><div class="grid">${branches.map(s=>card(s,false,zh)).join('')}</div></section>
@@ -253,7 +275,7 @@ for(const [lang,t] of Object.entries(regions)){
  }).join('');
  const locations=Object.entries(t.shops).map(([id,[name,route]])=>{
    const s=storeFor(id);
-   return `<article class="card" id="${s.id}"><h3>${enc(name)}</h3><p>${enc(route)}</p><address lang="zh-CN">${enc(s.address_zh)}</address>
+   return `<article class="card" id="${s.id}"><h3>${enc(name)}</h3><p>${enc(route)}</p><address lang="zh-CN" data-street>${enc(s.address_zh)}</address>${copyAddress(s,lang)}
      <div class="zh" lang="zh-CN"><a href="/zh/${id}/">${enc(s.name_zh)}</a></div>
      <p>${enc(t.map)}</p><div class="maps">${mapLinks(s).map(([label,href])=>`<a class="btn secondary" href="${enc(href)}">${enc(label)}</a>`).join('')}</div></article>`;
  }).join('');
@@ -265,8 +287,8 @@ for(const [lang,t] of Object.entries(regions)){
 }
 // Give visitors who cannot load the SPA the same category and branch destinations.
 const fallback=`<main class="mx-auto max-w-5xl p-8"><h1 class="text-3xl font-bold">BOOMER OFF 上海与温州中古杂货店</h1>
- <p class="my-4"><a href="/zh/categories/">按品类找店</a></p>${topicLinks(topics.filter(t=>t.zh.title),'zh').replace('class="quick"','class="flex flex-wrap gap-4"')}
- <h2 class="my-4 text-xl">门店地址</h2>${stores.map(s=>`<p class="mb-4"><a class="underline" href="/zh/${s.id}/">${enc(s.name_zh)}</a> · ${enc(s.address_zh)}</p>`).join('')}
+ <p class="my-4"><a href="/zh/categories/">按品类找店</a></p>${topicLinks(topics,'zh').replace('class="quick"','class="flex flex-wrap gap-4"')}
+ <h2 id="stores" class="my-4 text-xl">门店地址</h2>${stores.map(s=>`<p class="mb-4"><a class="underline" href="/zh/${s.id}/">${enc(s.name_zh)}</a> · ${enc(s.address_zh)}</p>`).join('')}
  <div class="flex flex-wrap gap-4"><a href="/en/">English</a>${Object.entries(regions).map(([code,t])=>`<a href="${homePaths[code]}" lang="${code}">${t.label}</a>`).join('')}</div></main>`;
 const shell=read('dist/index.html');
 if(!shell.includes('<div id="root"></div>')) throw Error('Missing SPA mount');
