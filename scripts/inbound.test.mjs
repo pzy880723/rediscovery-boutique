@@ -272,3 +272,44 @@ test('shopping trips answer distinct questions and lead to the right districts i
   assert.equal(ld[2].itemListElement.at(-1).item,origin+href);
  }
 });
+
+test('homepage declares a consistent store name and visible shopping destinations',()=>{
+ const home=new JSDOM(read('dist/index.html')).window.document;
+ const graph=JSON.parse(home.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+ const site=graph.find(item=>item['@type']==='WebSite');
+ assert.equal(site.url,origin+'/');
+ assert.equal(site.name,'BOOMER OFF');
+ assert.equal(site.publisher['@id'],graph.find(item=>item['@type']==='Organization')['@id']);
+ assert.ok(home.title.includes(home.querySelector('h1').textContent));
+ assert.equal(home.title,home.querySelector('meta[property="og:title"]').content);
+ const hero=read('src/components/HeroSection.tsx');
+ for(const term of ['南京西路','新天地','徐家汇','朔门老街','CCD 相机']){
+  assert.ok(home.body.textContent.includes(term));
+  assert.ok(hero.includes(term));
+ }
+ for(const href of ['/zh/categories/','/en/','/ko/','/ja/','/zh-hant/','/ru/']){
+  assert.ok(home.querySelector('a[href="'+href+'"]'));
+  assert.ok(hero.includes('href="'+href+'"'));
+ }
+});
+
+test('sitemap contains actual content images, never the logo or a sharing-only fallback',()=>{
+ const xml=new JSDOM(read('dist/sitemap.xml'),{contentType:'text/xml'}).window.document;
+ const ns='http://www.google.com/schemas/sitemap-image/1.1';
+ const unique=new Set();
+ for(const row of xml.getElementsByTagName('url')){
+  const canonical=row.getElementsByTagName('loc')[0].textContent;
+  const page=JSDOM.fragment(read('dist'+new URL(canonical).pathname+'index.html'));
+  const mainImages=[...page.querySelectorAll('main img[src]')].map(img=>origin+img.getAttribute('src'));
+  const photos=[...row.getElementsByTagNameNS(ns,'loc')].map(x=>x.textContent);
+  assert.deepEqual(photos,[...new Set(mainImages)],canonical);
+  for(const url of photos){
+   const photo=new URL(url);
+   assert.equal(photo.origin,origin);
+   assert.ok(fs.statSync(path.join(root,'dist',photo.pathname)).isFile());
+   assert.doesNotMatch(url,/logo/);
+   unique.add(url);
+  }
+ }
+ assert.ok(unique.size>=9);
+});

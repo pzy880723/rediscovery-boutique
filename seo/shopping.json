@@ -1358,7 +1358,7 @@
       "ask": "Will this cartridge fit my console? May I try the buttons?",
       "example": "Past finds include Game Boy Pocket and PS Vita handhelds and Famicom cartridges. Check platform and version before buying accessories."
     },
-    "photo": null,
+    "photo": "games",
     "browse": [
       [
         "二手掌机",
@@ -1754,7 +1754,7 @@
       ],
       "ask": "Can this vase hold water? Could you wrap the opening for me?"
     },
-    "photo": null,
+    "photo": "home",
     "browse": [
       [
         "搪瓷器皿",
