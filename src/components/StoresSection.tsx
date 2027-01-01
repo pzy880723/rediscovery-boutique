@@ -35,7 +35,7 @@ const StoresSection = () => {
       .select("*")
       .order("sort_order")
       .then(({ data }) => {
-        if (data) setStores(data);
+        if (data?.length) setStores(data);
       });
   }, []);
 

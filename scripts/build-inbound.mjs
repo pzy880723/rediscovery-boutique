@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { JSDOM } from 'jsdom';
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(project, "dist");
 const read = p => fs.readFileSync(path.join(project, p), 'utf8');
@@ -25,12 +26,14 @@ const media = {
   clocks:['/gallery/store-4.jpeg','Wall clocks above the shelves at BOOMER OFF','陈列架上方的复古挂钟'],
   glass:['/gallery/store-7.jpeg','Cut glass tumblers and porcelain on display','玻璃杯与瓷器陈列'],
   audio:['/gallery/store-1.jpeg','Record sleeves and vintage stereo equipment','唱片封套和复古音响'],
-  toys:['/en-media/store-9.webp','Retro figures on display','复古人偶陈列'],
-  jewelry:['/gallery/store-8.jpeg','Vintage jewellery display','中古首饰陈列'],
-  ceramics:['/en-media/store-3.webp','Shelves of cups and saucers','杯碟陈列'],
-  cameras:['/en-media/retro-tech.jpg','Camera and portable electronics','相机和复古电子设备'],
+  toys:['/en-media/store-9.webp','Japanese retro toy figures and a monster model on the shelf','货架上的日本复古人偶与怪兽模型'],
+  jewelry:['/gallery/store-8.jpeg','Layered necklaces on a jewellery bust beside a tray of vintage accessories','饰品展示架上的多层项链与旁边的中古首饰托盘'],
+  ceramics:['/en-media/store-3.webp','Patterned porcelain teacups and matching saucers on wooden shelves','木架上成对陈列的花纹瓷茶杯和配碟'],
+  cameras:['/en-media/retro-tech.jpg','Cameras, a portable music player and a handheld console on a table','桌上摆放的相机、随身听和掌上游戏机'],
+  games:['/en-media/retro-tech.jpg','A retro handheld game console next to portable electronics','随身电子设备旁的复古掌上游戏机'],
+  home:['/gallery/store-2.jpeg','Shelves of household finds under the BOOMER OFF sign','BOOMER OFF 招牌下的家居杂货陈列架'],
   characters:['/gallery/store-4.jpeg','Character goods and toys','角色周边与玩具'],
-  plush:['/en-media/plush-toys.jpg','Soft toys and plush dolls','毛绒玩具与布偶'],
+  plush:['/en-media/plush-toys.jpg','A row of plush teddy bears in different sizes','一排大小各异的毛绒玩具熊'],
   vinyl:['/gallery/store-1.jpeg','Records and vintage audio equipment','唱片与音响设备'],
 };
 for (const asset of ['retro-tech','plush-toys']) {
@@ -85,6 +88,7 @@ const render = ({title,description,url,html,schema,home=false,og,lang='en',pair}
  return `<!doctype html>
 <html lang="${zh?'zh-CN':lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${enc(title)}</title>
+<meta name="robots" content="max-image-preview:large">
 <meta name="description" content="${enc(description)}">
 <link rel="canonical" href="${url}">
 ${alts.map(([code,href])=>`<link rel="alternate" hreflang="${code}" href="${origin}${href}">`).join('')}
@@ -327,19 +331,38 @@ for(const [lang,t] of Object.entries(regions)){
 }
 // Give visitors who cannot load the SPA the same category and branch destinations.
 const fallback=`<main class="mx-auto max-w-5xl p-8"><h1 class="text-3xl font-bold">BOOMER OFF 上海与温州中古杂货店</h1>
+ <p>在上海南京西路、新天地和徐家汇淘日本与欧洲瓷器、老玩具、首饰和 CCD 相机，或去温州朔门老街挑一件伴手礼。</p>
  <p class="my-4"><a href="/zh/categories/">按品类找店</a></p>${topicLinks(topics,'zh').replace('class="quick"','class="flex flex-wrap gap-4"')}
  ${tripLinks('zh')}
  <h2 id="stores" class="my-4 text-xl">门店地址</h2>${stores.map(s=>`<p class="mb-4"><a class="underline" href="/zh/${s.id}/">${enc(s.name_zh)}</a> · ${enc(s.address_zh)}</p>`).join('')}
  <div class="flex flex-wrap gap-4"><a href="/en/">English</a>${Object.entries(regions).map(([code,t])=>`<a href="${homePaths[code]}" lang="${code}">${t.label}</a>`).join('')}</div></main>`;
 const shell=read('dist/index.html');
 if(!shell.includes('<div id="root"></div>')) throw Error('Missing SPA mount');
-write('index.html',shell.replace('<div id="root"></div>',`<div id="root">${fallback}</div>`));
+const homeData={'@context':'https://schema.org','@graph':[
+  {'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'BOOMER OFF',alternateName:'BOOMER OFF Vintage',
+    publisher:{'@id':organization['@id']}},organization
+]};
+write('index.html',shell.replace('<div id="root"></div>',`<div id="root">${fallback}</div>`)
+ .replace('<link rel="canonical"',`<script type="application/ld+json" data-home-alternate>${safeJson(homeData)}</script>\n    <link rel="canonical"`));
 write('sitemap.txt',[origin+'/',...pages.keys()].join('\n')+'\n');
+// Associate the page only with photos that actually appear in its main content.
+const photoTags = url => {
+ const file='dist'+new URL(url).pathname+'index.html';
+ const doc=JSDOM.fragment(read(file));
+ const photos=new Set();
+ for(const img of doc.querySelectorAll('main img[src]')){
+   const src=img.getAttribute('src');
+   if(!/^\/(?:en-media|gallery)\/[\w.-]+\.(?:webp|jpe?g|png)$/i.test(src))continue;
+   if(!img.alt.trim() || !fs.existsSync(path.join(out,src)))throw Error('Missing photo or description in '+file);
+   photos.add(origin+src);
+ }
+ return [...photos].map(u=>`<image:image><image:loc>${enc(u)}</image:loc></image:image>`).join('');
+};
 const urlEntry = (url,pair) => {
  const alts=pair?alternatives(pair)
    .map(([code,pathname])=>`<xhtml:link rel="alternate" hreflang="${code}" href="${enc(origin+pathname)}"/>`).join(''):'';
- return `<url><loc>${enc(url)}</loc>${alts}</url>`;
+ return `<url><loc>${enc(url)}</loc>${alts}${photoTags(url)}</url>`;
 };
 const entries=[urlEntry(origin+'/',homePaths),...[...pages].map(([url,pair])=>urlEntry(url,pair))];
-write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`);
+write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries.join('\n')}\n</urlset>\n`);
 console.log(`Built ${topics.length} topics, ${pages.size} static visitor pages and ${entries.length} sitemap URLs.`);
